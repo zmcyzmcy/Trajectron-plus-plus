@@ -1,0 +1,2 @@
+num_files,skipped_count,num_edges,correlation_mode,attention_risk_correlation,attention_risk_correlation_median,attention_alpha_mean,attention_alpha_max,attention_alpha_std,risk_bias_mean,risk_bias_max,source_risk_score_mean,source_risk_score_max,risk_threshold,num_high_risk_edges,num_low_risk_edges,high_risk_attention_mean,low_risk_attention_mean
+80,0,5717,batch_grouped,0.6123148355869429,0.9735285756575675,0.18068917095661163,1.0,0.16668955981731415,0.004237405024468899,0.6287216544151306,0.009248112328350544,1.0,0.2,61,5656,0.24070526659488678,0.18004190921783447

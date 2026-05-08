@@ -1,0 +1,165 @@
+{
+  "checkpoint_path": "E:\\HKU\\dissertation\\week4\\Trajectron-plus-plus - codex2\\checkpoints\\baseline_trajectronpp_best.pt",
+  "missing_keys": [
+    "VEHICLE/risk_embedding.net.0.weight",
+    "VEHICLE/risk_embedding.net.0.bias",
+    "VEHICLE/risk_embedding.net.2.weight",
+    "VEHICLE/risk_embedding.net.2.bias",
+    "VEHICLE->VEHICLE/risk_attention.gamma_raw",
+    "VEHICLE->VEHICLE/risk_attention.target_proj.weight",
+    "VEHICLE->VEHICLE/risk_attention.target_proj.bias",
+    "VEHICLE->VEHICLE/risk_attention.neighbor_proj.weight",
+    "VEHICLE->VEHICLE/risk_attention.neighbor_proj.bias",
+    "VEHICLE->PEDESTRIAN/risk_attention.gamma_raw",
+    "VEHICLE->PEDESTRIAN/risk_attention.target_proj.weight",
+    "VEHICLE->PEDESTRIAN/risk_attention.target_proj.bias",
+    "VEHICLE->PEDESTRIAN/risk_attention.neighbor_proj.weight",
+    "VEHICLE->PEDESTRIAN/risk_attention.neighbor_proj.bias",
+    "PEDESTRIAN/risk_embedding.net.0.weight",
+    "PEDESTRIAN/risk_embedding.net.0.bias",
+    "PEDESTRIAN/risk_embedding.net.2.weight",
+    "PEDESTRIAN/risk_embedding.net.2.bias",
+    "PEDESTRIAN->VEHICLE/risk_attention.gamma_raw",
+    "PEDESTRIAN->VEHICLE/risk_attention.target_proj.weight",
+    "PEDESTRIAN->VEHICLE/risk_attention.target_proj.bias",
+    "PEDESTRIAN->VEHICLE/risk_attention.neighbor_proj.weight",
+    "PEDESTRIAN->VEHICLE/risk_attention.neighbor_proj.bias",
+    "PEDESTRIAN->PEDESTRIAN/risk_attention.gamma_raw",
+    "PEDESTRIAN->PEDESTRIAN/risk_attention.target_proj.weight",
+    "PEDESTRIAN->PEDESTRIAN/risk_attention.target_proj.bias",
+    "PEDESTRIAN->PEDESTRIAN/risk_attention.neighbor_proj.weight",
+    "PEDESTRIAN->PEDESTRIAN/risk_attention.neighbor_proj.bias"
+  ],
+  "expected_risk_missing_keys": [
+    "VEHICLE/risk_embedding.net.0.weight",
+    "VEHICLE/risk_embedding.net.0.bias",
+    "VEHICLE/risk_embedding.net.2.weight",
+    "VEHICLE/risk_embedding.net.2.bias",
+    "VEHICLE->VEHICLE/risk_attention.gamma_raw",
+    "VEHICLE->VEHICLE/risk_attention.target_proj.weight",
+    "VEHICLE->VEHICLE/risk_attention.target_proj.bias",
+    "VEHICLE->VEHICLE/risk_attention.neighbor_proj.weight",
+    "VEHICLE->VEHICLE/risk_attention.neighbor_proj.bias",
+    "VEHICLE->PEDESTRIAN/risk_attention.gamma_raw",
+    "VEHICLE->PEDESTRIAN/risk_attention.target_proj.weight",
+    "VEHICLE->PEDESTRIAN/risk_attention.target_proj.bias",
+    "VEHICLE->PEDESTRIAN/risk_attention.neighbor_proj.weight",
+    "VEHICLE->PEDESTRIAN/risk_attention.neighbor_proj.bias",
+    "PEDESTRIAN/risk_embedding.net.0.weight",
+    "PEDESTRIAN/risk_embedding.net.0.bias",
+    "PEDESTRIAN/risk_embedding.net.2.weight",
+    "PEDESTRIAN/risk_embedding.net.2.bias",
+    "PEDESTRIAN->VEHICLE/risk_attention.gamma_raw",
+    "PEDESTRIAN->VEHICLE/risk_attention.target_proj.weight",
+    "PEDESTRIAN->VEHICLE/risk_attention.target_proj.bias",
+    "PEDESTRIAN->VEHICLE/risk_attention.neighbor_proj.weight",
+    "PEDESTRIAN->VEHICLE/risk_attention.neighbor_proj.bias",
+    "PEDESTRIAN->PEDESTRIAN/risk_attention.gamma_raw",
+    "PEDESTRIAN->PEDESTRIAN/risk_attention.target_proj.weight",
+    "PEDESTRIAN->PEDESTRIAN/risk_attention.target_proj.bias",
+    "PEDESTRIAN->PEDESTRIAN/risk_attention.neighbor_proj.weight",
+    "PEDESTRIAN->PEDESTRIAN/risk_attention.neighbor_proj.bias"
+  ],
+  "unexpected_keys": [],
+  "shape_mismatch_keys": [
+    {
+      "key": "VEHICLE/p_z_x.weight",
+      "checkpoint_shape": [
+        32,
+        64
+      ],
+      "current_shape": [
+        32,
+        80
+      ]
+    },
+    {
+      "key": "VEHICLE/hxy_to_z.weight",
+      "checkpoint_shape": [
+        25,
+        192
+      ],
+      "current_shape": [
+        25,
+        208
+      ]
+    },
+    {
+      "key": "VEHICLE/decoder/rnn_cell.weight_ih",
+      "checkpoint_shape": [
+        384,
+        91
+      ],
+      "current_shape": [
+        384,
+        107
+      ]
+    },
+    {
+      "key": "VEHICLE/decoder/initial_h.weight",
+      "checkpoint_shape": [
+        128,
+        89
+      ],
+      "current_shape": [
+        128,
+        105
+      ]
+    },
+    {
+      "key": "VEHICLE/unicycle_initializer.weight",
+      "checkpoint_shape": [
+        1,
+        65
+      ],
+      "current_shape": [
+        1,
+        81
+      ]
+    },
+    {
+      "key": "PEDESTRIAN/p_z_x.weight",
+      "checkpoint_shape": [
+        32,
+        64
+      ],
+      "current_shape": [
+        32,
+        80
+      ]
+    },
+    {
+      "key": "PEDESTRIAN/hxy_to_z.weight",
+      "checkpoint_shape": [
+        25,
+        192
+      ],
+      "current_shape": [
+        25,
+        208
+      ]
+    },
+    {
+      "key": "PEDESTRIAN/decoder/rnn_cell.weight_ih",
+      "checkpoint_shape": [
+        384,
+        91
+      ],
+      "current_shape": [
+        384,
+        107
+      ]
+    },
+    {
+      "key": "PEDESTRIAN/decoder/initial_h.weight",
+      "checkpoint_shape": [
+        128,
+        89
+      ],
+      "current_shape": [
+        128,
+        105
+      ]
+    }
+  ]
+}

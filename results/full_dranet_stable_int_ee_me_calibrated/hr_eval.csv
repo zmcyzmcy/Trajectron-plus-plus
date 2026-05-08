@@ -1,0 +1,6 @@
+experiment_name,threshold,high_risk_count,high_risk_ratio,HR_ADE,HR_FDE,HR_minADE,HR_minFDE,hr_metric_status,risk_mask_source,aqm_weight_source,risk_semantic_weight,risk_dynamic_weight,risk_proximity_weight,reason,semantic_risk_fallback_ratio
+full_dranet_stable_int_ee_me_calibrated,0.1,1116,0.9721254355400697,1.0181076459792648,1.9905182898068752,0.30543270861105287,0.495993930578441,computed,model_aqm_calibrated,cli_override_calibrated,0.0,0.4,0.2,,0.0
+full_dranet_stable_int_ee_me_calibrated,0.18,685,0.5966898954703833,0.7387610464683931,1.415324459179336,0.23298094416525805,0.3454584167718783,computed,model_aqm_calibrated,cli_override_calibrated,0.0,0.4,0.2,,0.0
+full_dranet_stable_int_ee_me_calibrated,0.2,20,0.017421602787456445,2.997067232175116,5.818900139549876,0.9013361603699425,1.6047932898480597,computed,model_aqm_calibrated,cli_override_calibrated,0.0,0.4,0.2,,0.0
+full_dranet_stable_int_ee_me_calibrated,0.3,10,0.008710801393728223,2.5072730065937163,4.919430793178821,0.9184398224726504,1.6729599807621027,computed,model_aqm_calibrated,cli_override_calibrated,0.0,0.4,0.2,,0.0
+full_dranet_stable_int_ee_me_calibrated,0.5,0,0.0,,,,,computed,model_aqm_calibrated,cli_override_calibrated,0.0,0.4,0.2,no agents above high-risk threshold,0.0

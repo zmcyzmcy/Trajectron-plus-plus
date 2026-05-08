@@ -1,0 +1,17 @@
+{
+  "base_config": "configs/train_int_ee_me.json",
+  "experiment_name": "risk_attention_only_int_ee_me_calibrated",
+  "learning_rate": 0.0001,
+  "use_risk_module": true,
+  "use_risk_embedding": false,
+  "use_risk_attention": true,
+  "use_risk_weighted_loss": false,
+  "risk_semantic_weight": 0.0,
+  "risk_dynamic_weight": 0.4,
+  "risk_proximity_weight": 0.2,
+  "risk_attention_bias_max": 1.0,
+  "risk_attention_gamma_init": 0.0,
+  "risk_warmup_epochs": 10,
+  "risk_loss_lambda": 0.0,
+  "high_risk_threshold": 0.5
+}

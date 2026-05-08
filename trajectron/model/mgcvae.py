@@ -27,6 +27,9 @@ class MultimodalGenerativeCVAE(object):
         self.curr_iter = 0
 
         self.node_modules = dict()
+        self.risk_warmup_ratio = 1.0
+        self.last_risk_debug = dict()
+        self.last_aqm_debug = dict()
 
         self.min_hl = self.hyperparams['minimum_history_length']
         self.max_hl = self.hyperparams['maximum_history_length']
@@ -39,6 +42,12 @@ class MultimodalGenerativeCVAE(object):
                 np.sum([len(entity_dims) for entity_dims in self.state[env.robot_type].values()])
             )
         self.pred_state_length = int(np.sum([len(entity_dims) for entity_dims in self.pred_state.values()]))
+        self.use_risk_module = self.hyperparams.get('use_risk_module', False)
+        self.use_risk_attention = self.use_risk_module and self.hyperparams.get('use_risk_attention', False)
+        self.use_risk_embedding = self.use_risk_module and self.hyperparams.get('use_risk_embedding', False)
+        self.use_risk_weighted_loss = self.use_risk_module and self.hyperparams.get('use_risk_weighted_loss', False)
+        self.risk_scores = None
+        self.aqm = AnomalyQuantificationModule(self.hyperparams, self.node_type) if self.use_risk_module else None
 
         edge_types_str = [DirectedEdge.get_str_from_types(*edge_type) for edge_type in self.edge_types]
         self.create_graphical_model(edge_types_str)
@@ -50,6 +59,12 @@ class MultimodalGenerativeCVAE(object):
 
     def set_curr_iter(self, curr_iter):
         self.curr_iter = curr_iter
+
+    def set_risk_warmup_ratio(self, ratio):
+        self.risk_warmup_ratio = float(max(0.0, min(1.0, ratio)))
+        for name, module in self.node_modules.items():
+            if hasattr(module, 'set_warmup_ratio'):
+                module.set_warmup_ratio(self.risk_warmup_ratio)
 
     def add_submodule(self, name, model_if_absent):
         self.node_modules[name] = self.model_registrar.get_model(name, model_if_absent)
@@ -147,6 +162,14 @@ class MultimodalGenerativeCVAE(object):
                                                                  me_params['strides'],
                                                                  me_params['patch_size']))
 
+        ####################
+        #   Risk Embedding #
+        ####################
+        if self.use_risk_embedding:
+            self.add_submodule(self.node_type + '/risk_embedding',
+                               model_if_absent=RiskEmbeddingMLP(
+                                   self.hyperparams.get('risk_embedding_dim', 8)))
+
         ################################
         #   Discrete Latent Variable   #
         ################################
@@ -166,6 +189,9 @@ class MultimodalGenerativeCVAE(object):
         if self.hyperparams['use_map_encoding'] and self.node_type in self.hyperparams['map_encoder']:
             #              Map Encoder
             x_size += self.hyperparams['map_encoder'][self.node_type]['output_size']
+        if self.use_risk_embedding:
+            #              Rule-based Risk Embedding
+            x_size += self.hyperparams.get('risk_embedding_dim', 8)
 
         z_size = self.hyperparams['N'] * self.hyperparams['K']
 
@@ -232,6 +258,15 @@ class MultimodalGenerativeCVAE(object):
         for edge_type in edge_types:
             neighbor_state_length = int(
                 np.sum([len(entity_dims) for entity_dims in self.state[edge_type.split('->')[1]].values()]))
+            if self.use_risk_attention:
+                self.add_submodule(edge_type + '/risk_attention',
+                                   model_if_absent=RiskAwareGraphAttention(
+                                       target_state_dim=self.state_length,
+                                       neighbor_state_dim=neighbor_state_length,
+                                       hidden_dim=self.hyperparams['enc_rnn_dim_edge'],
+                                       bias_max=self.hyperparams.get('risk_attention_bias_max', 2.0),
+                                       gamma_init=self.hyperparams.get('risk_attention_gamma_init', 0.0)))
+
             if self.hyperparams['edge_state_combine_method'] == 'pointnet':
                 self.add_submodule(edge_type + '/pointnet_encoder',
                                    model_if_absent=nn.Sequential(
@@ -424,6 +459,23 @@ class MultimodalGenerativeCVAE(object):
         if self.hyperparams['incl_robot_node']:
             x_r_t, y_r = robot[..., 0, :], robot[..., 1:, :]
 
+        risk_score = None
+        if self.use_risk_module:
+            neighbors_for_proximity = [[] for _ in range(batch_size)]
+            if self.hyperparams['edge_encoding']:
+                for edge_type in self.edge_types:
+                    for batch_idx, neighbor_states in enumerate(neighbors[edge_type]):
+                        neighbors_for_proximity[batch_idx].extend(neighbor_states)
+            risk_score = self.aqm(node_history,
+                                  agent_type=self.node_type,
+                                  map_patches=map if type(map) == torch.Tensor else None,
+                                  neighbor_histories=neighbors_for_proximity)
+            self.last_aqm_debug = dict(getattr(self.aqm, 'last_debug', {}) or {})
+            if torch.isnan(risk_score).any() or torch.isinf(risk_score).any():
+                print(f"[Risk Warning] {self.node_type} risk_score contains NaN/inf; replacing non-finite values with 0.")
+                risk_score = torch.nan_to_num(risk_score, nan=0.0, posinf=1.0, neginf=0.0)
+            self.risk_scores = risk_score
+
         ##################
         # Encode History #
         ##################
@@ -455,7 +507,11 @@ class MultimodalGenerativeCVAE(object):
                                                       edge_type,
                                                       neighbors[edge_type],
                                                       neighbors_edge_value[edge_type],
-                                                      first_history_indices)
+                                                      first_history_indices,
+                                                      self.aqm.score_neighbor_list(neighbors[edge_type],
+                                                                                   agent_type=edge_type[1],
+                                                                                   device=self.device)
+                                                      if self.use_risk_attention else None)
                 node_edges_encoded.append(encoded_edges_type)  # List of [bs/nbs, enc_rnn_dim]
             #####################
             # Encode Node Edges #
@@ -502,6 +558,15 @@ class MultimodalGenerativeCVAE(object):
                                            torch.max(torch.abs(encoded_map)), self.curr_iter)
             x_concat_list.append(encoded_map)
 
+        if self.use_risk_embedding:
+            risk_embedding = self.node_modules[self.node_type + '/risk_embedding'](risk_score)
+            x_concat_list.append(risk_embedding)
+            if self.log_writer is not None:
+                self.log_writer.add_scalar(f"{self.node_type}/risk_score_mean",
+                                           torch.mean(risk_score), self.curr_iter)
+                self.log_writer.add_scalar(f"{self.node_type}/risk_score_max",
+                                           torch.max(risk_score), self.curr_iter)
+
         x = torch.cat(x_concat_list, dim=1)
 
         if mode == ModeKeys.TRAIN or mode == ModeKeys.EVAL:
@@ -537,7 +602,8 @@ class MultimodalGenerativeCVAE(object):
                     edge_type,
                     neighbors,
                     neighbors_edge_value,
-                    first_history_indices):
+                    first_history_indices,
+                    source_risk_scores=None):
 
         max_hl = self.hyperparams['maximum_history_length']
 
@@ -551,7 +617,21 @@ class MultimodalGenerativeCVAE(object):
             else:
                 edge_states_list.append(torch.stack(neighbor_states, dim=0).to(self.device))
 
-        if self.hyperparams['edge_state_combine_method'] == 'sum':
+        if self.use_risk_attention and source_risk_scores is not None:
+            risk_attention = self.node_modules[DirectedEdge.get_str_from_types(*edge_type) + '/risk_attention']
+            combined_neighbors = risk_attention(node_history_st, neighbors, source_risk_scores)
+            self.last_risk_debug[DirectedEdge.get_str_from_types(*edge_type)] = risk_attention.last_debug
+            if self.hyperparams['dynamic_edges'] == 'yes':
+                edge_masks = []
+                for edge_value in neighbors_edge_value:
+                    edge_value = edge_value.to(self.device)
+                    if edge_value.numel() == 0:
+                        edge_masks.append(torch.zeros(1, device=self.device))
+                    else:
+                        edge_masks.append(torch.clamp(torch.max(edge_value), max=1.).view(1))
+                combined_edge_masks = torch.stack(edge_masks, dim=0)
+
+        elif self.hyperparams['edge_state_combine_method'] == 'sum':
             # Used in Structural-RNN to combine edges as well.
             op_applied_edge_states_list = list()
             for neighbors_state in edge_states_list:
@@ -948,6 +1028,19 @@ class MultimodalGenerativeCVAE(object):
         log_p_y_xz = torch.sum(log_p_yt_xz, dim=2)
         return log_p_y_xz
 
+    def risk_weighted_log_likelihood(self, log_p_y_xz_mean):
+        if not self.use_risk_weighted_loss or self.risk_scores is None:
+            return torch.mean(log_p_y_xz_mean)
+
+        risk_weight = 1.0 + float(self.hyperparams.get('risk_loss_lambda', 1.0)) * self.risk_scores.detach()
+        weighted_nll = torch.mean(risk_weight * (-log_p_y_xz_mean))
+
+        if self.log_writer is not None:
+            self.log_writer.add_scalar(f"{self.node_type}/risk_loss_weight_mean",
+                                       torch.mean(risk_weight), self.curr_iter)
+
+        return -weighted_nll
+
     def train_loss(self,
                    inputs,
                    inputs_st,
@@ -995,7 +1088,7 @@ class MultimodalGenerativeCVAE(object):
                                   self.hyperparams['k'])
 
         log_p_y_xz_mean = torch.mean(log_p_y_xz, dim=0)  # [nbs]
-        log_likelihood = torch.mean(log_p_y_xz_mean)
+        log_likelihood = self.risk_weighted_log_likelihood(log_p_y_xz_mean)
 
         mutual_inf_q = mutual_inf_mc(self.latent.q_dist)
         mutual_inf_p = mutual_inf_mc(self.latent.p_dist)

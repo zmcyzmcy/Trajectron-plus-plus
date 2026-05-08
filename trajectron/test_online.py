@@ -134,7 +134,13 @@ def main():
 
     eval_data_path = os.path.join(args.data_dir, args.eval_data_dict)
     with open(eval_data_path, 'rb') as f:
-        eval_env = dill.load(f, encoding='latin1')
+        # Remove encoding parameter for Python 3.11+ compatibility
+        try:
+            eval_env = dill.load(f)
+        except (TypeError, UnicodeDecodeError):
+            # Fallback for older Python 3.x compatibility
+            f.seek(0)
+            eval_env = dill.load(f, encoding='latin1')
 
     if eval_env.robot_type is None and hyperparams['incl_robot_node']:
         eval_env.robot_type = eval_env.NodeType[0]  # TODO: Make more general, allow the user to specify?

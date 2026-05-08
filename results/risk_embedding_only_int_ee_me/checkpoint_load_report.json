@@ -1,0 +1,125 @@
+{
+  "checkpoint_path": "E:\\HKU\\dissertation\\week4\\Trajectron-plus-plus - codex2\\checkpoints\\baseline_int_ee_me_best.pt",
+  "missing_keys": [
+    "VEHICLE/risk_embedding.net.0.weight",
+    "VEHICLE/risk_embedding.net.0.bias",
+    "VEHICLE/risk_embedding.net.2.weight",
+    "VEHICLE/risk_embedding.net.2.bias",
+    "PEDESTRIAN/risk_embedding.net.0.weight",
+    "PEDESTRIAN/risk_embedding.net.0.bias",
+    "PEDESTRIAN/risk_embedding.net.2.weight",
+    "PEDESTRIAN/risk_embedding.net.2.bias"
+  ],
+  "expected_risk_missing_keys": [
+    "VEHICLE/risk_embedding.net.0.weight",
+    "VEHICLE/risk_embedding.net.0.bias",
+    "VEHICLE/risk_embedding.net.2.weight",
+    "VEHICLE/risk_embedding.net.2.bias",
+    "PEDESTRIAN/risk_embedding.net.0.weight",
+    "PEDESTRIAN/risk_embedding.net.0.bias",
+    "PEDESTRIAN/risk_embedding.net.2.weight",
+    "PEDESTRIAN/risk_embedding.net.2.bias"
+  ],
+  "unexpected_keys": [],
+  "shape_mismatch_keys": [
+    {
+      "key": "VEHICLE/p_z_x.weight",
+      "checkpoint_shape": [
+        32,
+        96
+      ],
+      "current_shape": [
+        32,
+        112
+      ]
+    },
+    {
+      "key": "VEHICLE/hxy_to_z.weight",
+      "checkpoint_shape": [
+        25,
+        224
+      ],
+      "current_shape": [
+        25,
+        240
+      ]
+    },
+    {
+      "key": "VEHICLE/decoder/rnn_cell.weight_ih",
+      "checkpoint_shape": [
+        384,
+        123
+      ],
+      "current_shape": [
+        384,
+        139
+      ]
+    },
+    {
+      "key": "VEHICLE/decoder/initial_h.weight",
+      "checkpoint_shape": [
+        128,
+        121
+      ],
+      "current_shape": [
+        128,
+        137
+      ]
+    },
+    {
+      "key": "VEHICLE/unicycle_initializer.weight",
+      "checkpoint_shape": [
+        1,
+        97
+      ],
+      "current_shape": [
+        1,
+        113
+      ]
+    },
+    {
+      "key": "PEDESTRIAN/p_z_x.weight",
+      "checkpoint_shape": [
+        32,
+        64
+      ],
+      "current_shape": [
+        32,
+        80
+      ]
+    },
+    {
+      "key": "PEDESTRIAN/hxy_to_z.weight",
+      "checkpoint_shape": [
+        25,
+        192
+      ],
+      "current_shape": [
+        25,
+        208
+      ]
+    },
+    {
+      "key": "PEDESTRIAN/decoder/rnn_cell.weight_ih",
+      "checkpoint_shape": [
+        384,
+        91
+      ],
+      "current_shape": [
+        384,
+        107
+      ]
+    },
+    {
+      "key": "PEDESTRIAN/decoder/initial_h.weight",
+      "checkpoint_shape": [
+        128,
+        89
+      ],
+      "current_shape": [
+        128,
+        105
+      ]
+    }
+  ]
+}

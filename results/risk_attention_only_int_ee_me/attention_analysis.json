@@ -1,0 +1,20 @@
+{
+  "num_files": 80,
+  "skipped_count": 0,
+  "num_edges": 5717,
+  "correlation_mode": "batch_grouped",
+  "attention_risk_correlation": 0.6123148355869429,
+  "attention_risk_correlation_median": 0.9735285756575675,
+  "attention_alpha_mean": 0.18068917095661163,
+  "attention_alpha_max": 1.0,
+  "attention_alpha_std": 0.16668955981731415,
+  "risk_bias_mean": 0.004237405024468899,
+  "risk_bias_max": 0.6287216544151306,
+  "source_risk_score_mean": 0.009248112328350544,
+  "source_risk_score_max": 1.0,
+  "risk_threshold": 0.2,
+  "num_high_risk_edges": 61,
+  "num_low_risk_edges": 5656,
+  "high_risk_attention_mean": 0.24070526659488678,
+  "low_risk_attention_mean": 0.18004190921783447
+}

@@ -4,7 +4,11 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--conf",
                     help="path to json config file for hyperparameters",
                     type=str,
-                    default='../config/config.json')
+                    default=None)
+parser.add_argument("--config",
+                    help="path to json config file for hyperparameters; takes precedence over --conf",
+                    type=str,
+                    default=None)
 
 parser.add_argument("--debug",
                     help="disable all disk writing processes.",
@@ -59,65 +63,82 @@ parser.add_argument('--override_attention_radius',
 
 parser.add_argument('--incl_robot_node',
                     help="whether to include a robot node in the graph or simply model all agents",
-                    action='store_true')
+                    action='store_true',
+                    default=None)
 
 parser.add_argument('--map_encoding',
                     help="Whether to use map encoding or not",
-                    action='store_true')
+                    action='store_true',
+                    default=None)
 
 parser.add_argument('--augment',
                     help="Whether to augment the scene during training",
-                    action='store_true')
+                    action='store_true',
+                    default=None)
 
 parser.add_argument('--node_freq_mult_train',
                     help="Whether to use frequency multiplying of nodes during training",
-                    action='store_true')
+                    action='store_true',
+                    default=None)
 
 parser.add_argument('--node_freq_mult_eval',
                     help="Whether to use frequency multiplying of nodes during evaluation",
-                    action='store_true')
+                    action='store_true',
+                    default=None)
 
 parser.add_argument('--scene_freq_mult_train',
                     help="Whether to use frequency multiplying of nodes during training",
-                    action='store_true')
+                    action='store_true',
+                    default=None)
 
 parser.add_argument('--scene_freq_mult_eval',
                     help="Whether to use frequency multiplying of nodes during evaluation",
-                    action='store_true')
+                    action='store_true',
+                    default=None)
 
 parser.add_argument('--scene_freq_mult_viz',
                     help="Whether to use frequency multiplying of nodes during evaluation",
-                    action='store_true')
+                    action='store_true',
+                    default=None)
 
 parser.add_argument('--no_edge_encoding',
                     help="Whether to use neighbors edge encoding",
-                    action='store_true')
+                    action='store_true',
+                    default=None)
 
 # Data Parameters
 parser.add_argument("--data_dir",
                     help="what dir to look in for data",
                     type=str,
-                    default='../experiments/processed')
+                    default=None)
 
 parser.add_argument("--train_data_dict",
                     help="what file to load for training data",
                     type=str,
-                    default='train.pkl')
+                    default=None)
 
 parser.add_argument("--eval_data_dict",
                     help="what file to load for evaluation data",
                     type=str,
-                    default='val.pkl')
+                    default=None)
 
 parser.add_argument("--log_dir",
                     help="what dir to save training information (i.e., saved models, logs, etc)",
                     type=str,
-                    default='../experiments/logs')
+                    default=None)
 
 parser.add_argument("--log_tag",
                     help="tag for the log folder",
                     type=str,
                     default='')
+parser.add_argument("--checkpoint_dir",
+                    help="directory for canonical best/last checkpoint files",
+                    type=str,
+                    default=None)
+parser.add_argument("--results_dir",
+                    help="directory for csv/json training summaries",
+                    type=str,
+                    default=None)
 
 parser.add_argument('--device',
                     help='what device to perform training on',
@@ -133,22 +154,38 @@ parser.add_argument("--eval_device",
 parser.add_argument("--train_epochs",
                     help="number of iterations to train for",
                     type=int,
-                    default=1)
+                    default=None)
+parser.add_argument("--epochs",
+                    help="number of epochs to train for; takes precedence over json train_epochs/epochs and --train_epochs",
+                    type=int,
+                    default=None)
+parser.add_argument("--max_train_batches",
+                    help="maximum number of training batches per node type per epoch; useful for smoke tests",
+                    type=int,
+                    default=None)
+parser.add_argument("--max_val_batches",
+                    help="maximum number of validation batches per node type per epoch; useful for smoke tests",
+                    type=int,
+                    default=None)
+parser.add_argument("--load_checkpoint",
+                    help="optional checkpoint path to initialize from; supports strict=False partial loading",
+                    type=str,
+                    default=None)
 
 parser.add_argument('--batch_size',
                     help='training batch size',
                     type=int,
-                    default=256)
+                    default=None)
 
 parser.add_argument('--eval_batch_size',
                     help='evaluation batch size',
                     type=int,
-                    default=256)
+                    default=None)
 
 parser.add_argument('--k_eval',
                     help='how many samples to take during evaluation',
                     type=int,
-                    default=25)
+                    default=None)
 
 parser.add_argument('--seed',
                     help='manual seed to use, default is 123',
@@ -158,15 +195,15 @@ parser.add_argument('--seed',
 parser.add_argument('--eval_every',
                     help='how often to evaluate during training, never if None',
                     type=int,
-                    default=1)
+                    default=None)
 
 parser.add_argument('--vis_every',
                     help='how often to visualize during training, never if None',
                     type=int,
-                    default=1)
+                    default=None)
 
 parser.add_argument('--save_every',
                     help='how often to save during training, never if None',
                     type=int,
-                    default=1)
+                    default=None)
 args = parser.parse_args()

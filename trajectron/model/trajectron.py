@@ -53,6 +53,11 @@ class Trajectron(object):
         for node_str, model in self.node_models_dict.items():
             model.set_curr_iter(curr_iter)
 
+    def set_risk_warmup_ratio(self, ratio):
+        for node_str, model in self.node_models_dict.items():
+            if hasattr(model, 'set_risk_warmup_ratio'):
+                model.set_risk_warmup_ratio(ratio)
+
     def set_annealing_params(self):
         for node_str, model in self.node_models_dict.items():
             model.set_annealing_params()

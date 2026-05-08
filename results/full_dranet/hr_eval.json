@@ -1,0 +1,53 @@
+{
+  "experiment_name": "full_dranet",
+  "checkpoint": "E:\\HKU\\dissertation\\week4\\Trajectron-plus-plus - codex2\\checkpoints\\full_dranet_best.pt",
+  "eval_data": "E:\\HKU\\dissertation\\week4\\Trajectron-plus-plus - codex2\\experiments\\processed\\nuScenes_val_mini_full.pkl",
+  "hr_metric_status": "computed",
+  "reason": null,
+  "num_agents_with_prediction_gt_risk": 1140,
+  "num_risk_rows": 1140,
+  "thresholds": [
+    {
+      "threshold": 0.1,
+      "high_risk_count": 1106,
+      "high_risk_ratio": 0.9701754385964912,
+      "HR_ADE": 2.274925071197118,
+      "HR_FDE": 3.941407955763242,
+      "HR_minADE": 0.9502212288487505,
+      "HR_minFDE": 1.398886940684449,
+      "reason": null
+    },
+    {
+      "threshold": 0.2,
+      "high_risk_count": 20,
+      "high_risk_ratio": 0.017543859649122806,
+      "HR_ADE": 3.039536036296588,
+      "HR_FDE": 6.175364905426372,
+      "HR_minADE": 1.213703011519365,
+      "HR_minFDE": 1.9463266384029225,
+      "reason": null
+    },
+    {
+      "threshold": 0.3,
+      "high_risk_count": 10,
+      "high_risk_ratio": 0.008771929824561403,
+      "HR_ADE": 2.4007665870666566,
+      "HR_FDE": 4.824546158125633,
+      "HR_minADE": 0.8201226915688608,
+      "HR_minFDE": 1.3802795917037511,
+      "reason": null
+    },
+    {
+      "threshold": 0.5,
+      "high_risk_count": 0,
+      "high_risk_ratio": 0.0,
+      "HR_ADE": null,
+      "HR_FDE": null,
+      "HR_minADE": null,
+      "HR_minFDE": null,
+      "reason": "no agents above high-risk threshold"
+    }
+  ],
+  "semantic_risk_fallback_ratio": 1.0,
+  "semantic_fallback_note": "semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk"
+}

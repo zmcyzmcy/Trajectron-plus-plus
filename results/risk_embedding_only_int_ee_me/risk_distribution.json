@@ -1,0 +1,21 @@
+{
+  "source": "per_agent_eval",
+  "num_scores": 1155,
+  "risk_score_min": 0.0,
+  "risk_score_max": 1.0,
+  "risk_score_mean": 0.8638697072024986,
+  "risk_score_std": 0.17089260754641003,
+  "percentile_50": 0.9266273379325867,
+  "percentile_75": 0.955430269241333,
+  "percentile_90": 0.9683513283729553,
+  "percentile_95": 0.9708914756774902,
+  "percentile_99": 1.0,
+  "semantic_risk_fallback_ratio": 0.0,
+  "semantic_fallback_note": null,
+  "high_risk_ratio_at_0.1": 0.9722943722943723,
+  "high_risk_ratio_at_0.2": 0.9722943722943723,
+  "high_risk_ratio_at_0.3": 0.9722943722943723,
+  "high_risk_ratio_at_0.5": 0.9722943722943723,
+  "experiment_name": "risk_embedding_only_int_ee_me",
+  "risk_score_file": "results\\risk_embedding_only_int_ee_me\\risk_scores_eval.csv"
+}

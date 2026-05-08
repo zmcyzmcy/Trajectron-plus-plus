@@ -1,0 +1,9 @@
+{
+  "base_config": "configs/train_full_dranet.json",
+  "experiment_name": "risk_embedding_only",
+  "use_risk_attention": false,
+  "use_risk_embedding": true,
+  "use_risk_weighted_loss": false,
+  "risk_embedding_dim": 16,
+  "risk_loss_lambda": 0.0
+}

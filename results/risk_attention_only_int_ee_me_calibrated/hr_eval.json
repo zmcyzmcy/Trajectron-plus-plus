@@ -1,0 +1,72 @@
+{
+  "experiment_name": "risk_attention_only_int_ee_me_calibrated",
+  "checkpoint": "E:\\HKU\\dissertation\\week4\\Trajectron-plus-plus - codex2\\checkpoints\\risk_attention_only_int_ee_me_calibrated_best.pt",
+  "eval_data": "E:\\HKU\\dissertation\\week4\\Trajectron-plus-plus - codex2\\experiments\\processed\\nuScenes_val_mini_full.pkl",
+  "ADE": 0.8398285583775792,
+  "FDE": 1.6209955764811024,
+  "minADE": 0.2823368111147298,
+  "minFDE": 0.4732071172331798,
+  "hr_metric_status": "computed",
+  "risk_mask_source": "model_aqm_calibrated",
+  "aqm_weight_source": "cli_override_calibrated",
+  "risk_semantic_weight": 0.0,
+  "risk_dynamic_weight": 0.4,
+  "risk_proximity_weight": 0.2,
+  "reason": null,
+  "num_agents_with_prediction_gt_risk": 1139,
+  "num_risk_rows": 1139,
+  "thresholds": [
+    {
+      "threshold": 0.1,
+      "high_risk_count": 1106,
+      "high_risk_ratio": 0.971027216856892,
+      "HR_ADE": 0.8374853752915832,
+      "HR_FDE": 1.61843273023518,
+      "HR_minADE": 0.2862817661956281,
+      "HR_minFDE": 0.4807041556069821,
+      "reason": null
+    },
+    {
+      "threshold": 0.18,
+      "high_risk_count": 676,
+      "high_risk_ratio": 0.5935030728709394,
+      "HR_ADE": 0.5938327221579702,
+      "HR_FDE": 1.1125016191141675,
+      "HR_minADE": 0.2163751645280479,
+      "HR_minFDE": 0.33504124794713996,
+      "reason": null
+    },
+    {
+      "threshold": 0.2,
+      "high_risk_count": 20,
+      "high_risk_ratio": 0.01755926251097454,
+      "HR_ADE": 2.4807197759139283,
+      "HR_FDE": 4.783248152964697,
+      "HR_minADE": 0.7405170308842954,
+      "HR_minFDE": 1.17969451301818,
+      "reason": null
+    },
+    {
+      "threshold": 0.3,
+      "high_risk_count": 10,
+      "high_risk_ratio": 0.00877963125548727,
+      "HR_ADE": 2.3583259185279895,
+      "HR_FDE": 4.476770291841829,
+      "HR_minADE": 0.9287217631976127,
+      "HR_minFDE": 1.623789596872306,
+      "reason": null
+    },
+    {
+      "threshold": 0.5,
+      "high_risk_count": 0,
+      "high_risk_ratio": 0.0,
+      "HR_ADE": null,
+      "HR_FDE": null,
+      "HR_minADE": null,
+      "HR_minFDE": null,
+      "reason": "no agents above high-risk threshold"
+    }
+  ],
+  "semantic_risk_fallback_ratio": 0.0,
+  "semantic_fallback_note": null
+}

@@ -1,0 +1,58 @@
+{
+  "experiment_name": "risk_embedding_only_int_ee_me",
+  "checkpoint": "E:\\HKU\\dissertation\\week4\\Trajectron-plus-plus - codex2\\checkpoints\\risk_embedding_only_int_ee_me_best.pt",
+  "eval_data": "E:\\HKU\\dissertation\\week4\\Trajectron-plus-plus - codex2\\experiments\\processed\\nuScenes_val_mini_full.pkl",
+  "ADE": 0.8870684874655429,
+  "FDE": 1.70199411121861,
+  "minADE": 0.2852946143399187,
+  "minFDE": 0.46219475486744915,
+  "hr_metric_status": "computed",
+  "risk_mask_source": "model_aqm",
+  "reason": null,
+  "num_agents_with_prediction_gt_risk": 1155,
+  "num_risk_rows": 1155,
+  "thresholds": [
+    {
+      "threshold": 0.1,
+      "high_risk_count": 1123,
+      "high_risk_ratio": 0.9722943722943723,
+      "HR_ADE": 0.8816600627422942,
+      "HR_FDE": 1.693705116511576,
+      "HR_minADE": 0.28878206371714016,
+      "HR_minFDE": 0.4685038202360678,
+      "reason": null
+    },
+    {
+      "threshold": 0.2,
+      "high_risk_count": 1123,
+      "high_risk_ratio": 0.9722943722943723,
+      "HR_ADE": 0.8816600627422942,
+      "HR_FDE": 1.693705116511576,
+      "HR_minADE": 0.28878206371714016,
+      "HR_minFDE": 0.4685038202360678,
+      "reason": null
+    },
+    {
+      "threshold": 0.3,
+      "high_risk_count": 1123,
+      "high_risk_ratio": 0.9722943722943723,
+      "HR_ADE": 0.8816600627422942,
+      "HR_FDE": 1.693705116511576,
+      "HR_minADE": 0.28878206371714016,
+      "HR_minFDE": 0.4685038202360678,
+      "reason": null
+    },
+    {
+      "threshold": 0.5,
+      "high_risk_count": 1123,
+      "high_risk_ratio": 0.9722943722943723,
+      "HR_ADE": 0.8816600627422942,
+      "HR_FDE": 1.693705116511576,
+      "HR_minADE": 0.28878206371714016,
+      "HR_minFDE": 0.4685038202360678,
+      "reason": null
+    }
+  ],
+  "semantic_risk_fallback_ratio": 0.0,
+  "semantic_fallback_note": null
+}

@@ -1,0 +1,11 @@
+{
+  "base_config": "configs/train_int_ee_me.json",
+  "experiment_name": "risk_embedding_only_int_ee_me",
+  "use_risk_module": true,
+  "use_risk_embedding": true,
+  "use_risk_attention": false,
+  "use_risk_weighted_loss": false,
+  "risk_embedding_dim": 16,
+  "risk_loss_lambda": 0.0,
+  "high_risk_threshold": 0.5
+}

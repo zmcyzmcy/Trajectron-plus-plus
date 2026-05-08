@@ -1,0 +1,207 @@
+experiment_name,source_file,epoch,best_epoch,train_loss,val_loss,ADE,FDE,minADE,minFDE,NLL,semantic_risk_enabled,semantic_risk_fallback_ratio,semantic_fallback_note
+baseline_int_ee_me,results\baseline_int_ee_me\best_eval.json,11,11,1.279379080793711,-1.5999537935623755,NA,NA,NA,NA,-1.5999537935623755,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_1.json,1,1,6.187255251590766,3.4691599634213324,NA,NA,NA,NA,3.4691599634213324,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_10.json,10,10,1.561729170756633,-1.1506570348372827,NA,NA,NA,NA,-1.1506570348372827,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_11.json,11,11,1.279379080793711,-1.5999537935623755,NA,NA,NA,NA,-1.5999537935623755,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_12.json,12,12,1.1458867561883768,-0.9502806877478575,NA,NA,NA,NA,-0.9502806877478575,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_13.json,13,13,0.9304326259890082,-0.4380759054269546,NA,NA,NA,NA,-0.4380759054269546,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_14.json,14,14,0.8978420695779044,-0.6839136886291015,NA,NA,NA,NA,-0.6839136886291015,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_15.json,15,15,0.9554994232827725,-0.30692214996386796,NA,NA,NA,NA,-0.30692214996386796,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_16.json,16,16,0.5434050140434137,-0.7493684582221203,NA,NA,NA,NA,-0.7493684582221203,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_17.json,17,17,0.4730273405266874,-1.2493667419140155,NA,NA,NA,NA,-1.2493667419140155,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_18.json,18,18,0.3999784252497071,-1.433561826363588,NA,NA,NA,NA,-1.433561826363588,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_19.json,19,19,0.06416090706873206,-1.1927955933870413,NA,NA,NA,NA,-1.1927955933870413,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_2.json,2,2,-0.4657541426866414,1.113420573946757,NA,NA,NA,NA,1.113420573946757,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_20.json,20,20,0.20056659016529274,-0.32280747095743817,NA,NA,NA,NA,-0.32280747095743817,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_3.json,3,3,-1.371994689190188,1.513687815803748,NA,NA,NA,NA,1.513687815803748,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_4.json,4,4,-1.2744975136645014,1.5554471008288555,NA,NA,NA,NA,1.5554471008288555,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_5.json,5,5,-0.234480125278068,2.2264041763085585,NA,NA,NA,NA,2.2264041763085585,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_6.json,6,6,0.7322873829463341,1.0015101723181896,NA,NA,NA,NA,1.0015101723181896,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_7.json,7,7,1.3567839654464295,-0.024822336167861253,NA,NA,NA,NA,-0.024822336167861253,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_8.json,8,8,1.7760887372427145,0.29025726134960467,NA,NA,NA,NA,0.29025726134960467,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\eval_epoch_9.json,9,9,1.5719842631057654,-0.9574004797599255,NA,NA,NA,NA,-0.9574004797599255,False,0.0,NA
+baseline_int_ee_me,results\baseline_int_ee_me\hr_eval.json,NA,NA,NA,NA,0.8829187105811523,1.690384539031665,0.2826239481332167,0.45100476950269974,NA,NA,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\best_eval.json,19,19,0.9407669032752181,-1.623965899149577,NA,NA,NA,NA,-1.623965899149577,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_1.json,1,1,11.28585908116575,6.158644223824526,NA,NA,NA,NA,6.158644223824526,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_10.json,10,10,2.4689689814711415,0.8394768387079239,NA,NA,NA,NA,0.8394768387079239,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_11.json,11,11,2.504413403612275,0.3223746795302782,NA,NA,NA,NA,0.3223746795302782,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_12.json,12,12,2.2287573934267355,-0.3633805681497623,NA,NA,NA,NA,-0.3633805681497623,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_13.json,13,13,2.143027059192764,-0.34732189850929457,NA,NA,NA,NA,-0.34732189850929457,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_14.json,14,14,1.8901151118997754,0.04277615745862325,NA,NA,NA,NA,0.04277615745862325,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_15.json,15,15,1.6698055480445564,-0.6360028554231693,NA,NA,NA,NA,-0.6360028554231693,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_16.json,16,16,1.5532724364509796,-0.39247946250133026,NA,NA,NA,NA,-0.39247946250133026,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_17.json,17,17,1.244005429678123,-1.0181101774558043,NA,NA,NA,NA,-1.0181101774558043,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_18.json,18,18,1.1703921416618304,-0.8496587368158194,NA,NA,NA,NA,-0.8496587368158194,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_19.json,19,19,0.9407669032752181,-1.623965899149577,NA,NA,NA,NA,-1.623965899149577,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_2.json,2,2,4.497119975323118,4.31952289205331,NA,NA,NA,NA,4.31952289205331,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_20.json,20,20,0.8161772203179045,-1.007916815769978,NA,NA,NA,NA,-1.007916815769978,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_3.json,3,3,1.8991540911810358,2.3807503283023834,NA,NA,NA,NA,2.3807503283023834,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_4.json,4,4,0.6901108519325043,2.1034662005228872,NA,NA,NA,NA,2.1034662005228872,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_5.json,5,5,1.1503307992519614,1.4050202558223062,NA,NA,NA,NA,1.4050202558223062,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_6.json,6,6,1.8706514162724244,1.2167242421553686,NA,NA,NA,NA,1.2167242421553686,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_7.json,7,7,2.246040578661018,1.0426627833109636,NA,NA,NA,NA,1.0426627833109636,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_8.json,8,8,2.4294974497576667,0.25499624701646656,NA,NA,NA,NA,0.25499624701646656,False,0.0,NA
+baseline_trajectronpp,results\baseline_trajectronpp\eval_epoch_9.json,9,9,2.7338081818053177,0.4932486896331494,NA,NA,NA,NA,0.4932486896331494,False,0.0,NA
+full_dranet,results\full_dranet\best_eval.json,1,1,20.17600064277649,17.687557697296143,NA,NA,NA,NA,17.687557697296143,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet,results\full_dranet\eval_epoch_1.json,1,1,20.17600064277649,17.687557697296143,NA,NA,NA,NA,17.687557697296143,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet,results\full_dranet\eval_epoch_2.json,2,2,1.9440049415860097,2.7453525826717033,NA,NA,NA,NA,2.7453525826717033,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet,results\full_dranet\eval_epoch_3.json,3,3,-0.13721703833707885,2.0435693875337257,NA,NA,NA,NA,2.0435693875337257,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet,results\full_dranet\eval_epoch_4.json,4,4,0.18379852958231666,1.2825553325506358,NA,NA,NA,NA,1.2825553325506358,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet,results\full_dranet\eval_epoch_5.json,5,5,0.9380105034599091,1.50916077540471,NA,NA,NA,NA,1.50916077540471,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\best_eval.json,19,19,2.9603391852458762,-0.5720163813004127,NA,NA,NA,NA,-0.5720163813004127,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_1.json,1,1,503.44129397532794,18.395154072688175,NA,NA,NA,NA,18.395154072688175,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_10.json,10,10,5.569400243918989,1.1732412148744633,NA,NA,NA,NA,1.1732412148744633,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_11.json,11,11,5.2528189374081915,1.0903061842307067,NA,NA,NA,NA,1.0903061842307067,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_12.json,12,12,4.816436549138756,0.5759900353657894,NA,NA,NA,NA,0.5759900353657894,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_13.json,13,13,4.382969876241417,0.4427768519291511,NA,NA,NA,NA,0.4427768519291511,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_14.json,14,14,4.084214530177623,0.31000308577830976,NA,NA,NA,NA,0.31000308577830976,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_15.json,15,15,3.8132366801107396,-0.23817365444623506,NA,NA,NA,NA,-0.23817365444623506,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_16.json,16,16,3.4877853233721003,-0.393019349529193,NA,NA,NA,NA,-0.393019349529193,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_17.json,17,17,3.238153387048391,-0.4067522027553656,NA,NA,NA,NA,-0.4067522027553656,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_18.json,18,18,3.0790819069526716,-0.4365362265171149,NA,NA,NA,NA,-0.4365362265171149,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_19.json,19,19,2.9603391852458762,-0.5720163813004127,NA,NA,NA,NA,-0.5720163813004127,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_2.json,2,2,11.733497789119209,15.376485506693522,NA,NA,NA,NA,15.376485506693522,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_20.json,20,20,2.88678520751399,-0.36181450348633987,NA,NA,NA,NA,-0.36181450348633987,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_3.json,3,3,11.778914227498976,13.397436258120415,NA,NA,NA,NA,13.397436258120415,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_4.json,4,4,9.004828933896965,10.114539861679077,NA,NA,NA,NA,10.114539861679077,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_5.json,5,5,7.25859918807472,5.447044213612874,NA,NA,NA,NA,5.447044213612874,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_6.json,6,6,6.045984607835056,3.5244941499370794,NA,NA,NA,NA,3.5244941499370794,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_7.json,7,7,5.800477254324119,2.372611022912539,NA,NA,NA,NA,2.372611022912539,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_8.json,8,8,6.16527235308173,2.2729111336744747,NA,NA,NA,NA,2.2729111336744747,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\eval_epoch_9.json,9,9,6.054669449449252,1.5393245504834714,NA,NA,NA,NA,1.5393245504834714,False,0.0,NA
+full_dranet_no_risk_loss_int_ee_me,results\full_dranet_no_risk_loss_int_ee_me\hr_eval.json,NA,NA,NA,NA,0.9509410432824484,1.8599606283773449,0.30165455110575445,0.491482330701071,NA,NA,0.0,NA
+full_dranet_stable,results\full_dranet_stable\best_eval.json,20,20,2.0478181426085573,-0.1988577506481073,NA,NA,NA,NA,-0.1988577506481073,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_1.json,1,1,64.30390762783296,18.954582458887344,NA,NA,NA,NA,18.954582458887344,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_10.json,10,10,3.9203214112606792,0.9764804632331316,NA,NA,NA,NA,0.9764804632331316,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_11.json,11,11,3.6723230950659214,0.5583513814669389,NA,NA,NA,NA,0.5583513814669389,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_12.json,12,12,3.3054336795593775,0.41362270560020054,NA,NA,NA,NA,0.41362270560020054,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_13.json,13,13,3.021120372431238,0.34245099623998004,NA,NA,NA,NA,0.34245099623998004,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_14.json,14,14,2.817422256789394,0.5112142027952732,NA,NA,NA,NA,0.5112142027952732,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_15.json,15,15,2.6729283972159443,0.2734866241614024,NA,NA,NA,NA,0.2734866241614024,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_16.json,16,16,2.626056339487683,-0.007769090242874928,NA,NA,NA,NA,-0.007769090242874928,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_17.json,17,17,2.3649368512563864,0.023403776379731987,NA,NA,NA,NA,0.023403776379731987,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_18.json,18,18,2.2976372308571245,-0.07069949614696014,NA,NA,NA,NA,-0.07069949614696014,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_19.json,19,19,2.1318945671593013,0.03254978702618526,NA,NA,NA,NA,0.03254978702618526,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_2.json,2,2,17.128614640102708,12.713916216141138,NA,NA,NA,NA,12.713916216141138,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_20.json,20,20,2.0478181426085573,-0.1988577506481073,NA,NA,NA,NA,-0.1988577506481073,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_3.json,3,3,8.332519327795039,6.859404710622934,NA,NA,NA,NA,6.859404710622934,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_4.json,4,4,9.221640171951421,4.713349120739179,NA,NA,NA,NA,4.713349120739179,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_5.json,5,5,5.623412800900763,3.4727334678173065,NA,NA,NA,NA,3.4727334678173065,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_6.json,6,6,5.023007090531248,2.5476959481453285,NA,NA,NA,NA,2.5476959481453285,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_7.json,7,7,8.919151427359555,2.335296698105641,NA,NA,NA,NA,2.335296698105641,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_8.json,8,8,4.971318343498187,1.8935906590941625,NA,NA,NA,NA,1.8935906590941625,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable,results\full_dranet_stable\eval_epoch_9.json,9,9,4.557037915597415,1.2602844624183116,NA,NA,NA,NA,1.2602844624183116,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\best_eval.json,19,19,3.492923419568792,-0.1515360115430294,NA,NA,NA,NA,-0.1515360115430294,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_1.json,1,1,26771.11809117301,470.0703663948255,NA,NA,NA,NA,470.0703663948255,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_10.json,10,10,6.263888922483561,1.6649285019972386,NA,NA,NA,NA,1.6649285019972386,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_11.json,11,11,6.775220539316785,1.143342837309226,NA,NA,NA,NA,1.143342837309226,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_12.json,12,12,7.5016291820803165,0.8210030461733158,NA,NA,NA,NA,0.8210030461733158,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_13.json,13,13,5.321600883366675,1.001618084999231,NA,NA,NA,NA,1.001618084999231,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_14.json,14,14,4.432363498144309,0.10768778966023372,NA,NA,NA,NA,0.10768778966023372,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_15.json,15,15,4.061978879587611,-0.07131187273905827,NA,NA,NA,NA,-0.07131187273905827,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_16.json,16,16,4.1678975467575325,0.565526620317728,NA,NA,NA,NA,0.565526620317728,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_17.json,17,17,4.044137860143651,0.08858178747005951,NA,NA,NA,NA,0.08858178747005951,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_18.json,18,18,3.8891134195487593,0.005176579340910301,NA,NA,NA,NA,0.005176579340910301,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_19.json,19,19,3.492923419568792,-0.1515360115430294,NA,NA,NA,NA,-0.1515360115430294,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_2.json,2,2,1303.5492632615499,18.715096816038475,NA,NA,NA,NA,18.715096816038475,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_20.json,20,20,3.4424220556653413,0.10384091658469959,NA,NA,NA,NA,0.10384091658469959,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_3.json,3,3,338.880373497915,12.833638958441906,NA,NA,NA,NA,12.833638958441906,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_4.json,4,4,128.08013505376252,13.640150595933964,NA,NA,NA,NA,13.640150595933964,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_5.json,5,5,9.342705085956851,5.522126543216216,NA,NA,NA,NA,5.522126543216216,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_6.json,6,6,7.521413820415901,4.271750495601923,NA,NA,NA,NA,4.271750495601923,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_7.json,7,7,6.527200451110328,5.983319238210336,NA,NA,NA,NA,5.983319238210336,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_8.json,8,8,7.735667004931573,2.4998321548486366,NA,NA,NA,NA,2.4998321548486366,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\eval_epoch_9.json,9,9,7.741584747197241,1.9627086195426109,NA,NA,NA,NA,1.9627086195426109,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me,results\full_dranet_stable_int_ee_me\hr_eval.json,NA,NA,NA,NA,0.9724240488861661,1.8995702086586608,0.3025513201156151,0.5104428192500511,NA,NA,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\best_eval.json,19,19,21.018977056002484,-0.6747339589473529,NA,NA,NA,NA,-0.6747339589473529,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_1.json,1,1,864.6527284914056,18.59705658448048,NA,NA,NA,NA,18.59705658448048,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_10.json,10,10,5.87363854866454,0.6013104105607058,NA,NA,NA,NA,0.6013104105607058,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_11.json,11,11,4.9346062271288655,1.2445955337622228,NA,NA,NA,NA,1.2445955337622228,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_12.json,12,12,4.933566888617404,1.6144742388755848,NA,NA,NA,NA,1.6144742388755848,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_13.json,13,13,5.342172109880927,0.39484553382946896,NA,NA,NA,NA,0.39484553382946896,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_14.json,14,14,4.956750158491081,-0.1211601564517388,NA,NA,NA,NA,-0.1211601564517388,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_15.json,15,15,3.8326366720252865,-0.28136409704501814,NA,NA,NA,NA,-0.28136409704501814,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_16.json,16,16,3.507849979667024,-0.24251567362210688,NA,NA,NA,NA,-0.24251567362210688,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_17.json,17,17,3.1882130939867244,-0.5124163360167773,NA,NA,NA,NA,-0.5124163360167773,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_18.json,18,18,153.93271116171468,-0.584159377293709,NA,NA,NA,NA,-0.584159377293709,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_19.json,19,19,21.018977056002484,-0.6747339589473529,NA,NA,NA,NA,-0.6747339589473529,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_2.json,2,2,12.859406184717264,15.122022641010773,NA,NA,NA,NA,15.122022641010773,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_20.json,20,20,5.982371093174598,-0.33355226272191757,NA,NA,NA,NA,-0.33355226272191757,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_3.json,3,3,12.345365004166544,13.404516828365814,NA,NA,NA,NA,13.404516828365814,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_4.json,4,4,9.519547517739195,9.415401678818922,NA,NA,NA,NA,9.415401678818922,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_5.json,5,5,6.526532875093002,5.086822399726281,NA,NA,NA,NA,5.086822399726281,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_6.json,6,6,5.891824029677407,3.038068495881863,NA,NA,NA,NA,3.038068495881863,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_7.json,7,7,5.292894644444215,2.4966342739569836,NA,NA,NA,NA,2.4966342739569836,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_8.json,8,8,6.405219873236544,1.7313672411136138,NA,NA,NA,NA,1.7313672411136138,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\eval_epoch_9.json,9,9,5.368814056812052,0.9152538390495838,NA,NA,NA,NA,0.9152538390495838,False,0.0,NA
+full_dranet_stable_int_ee_me_calibrated,results\full_dranet_stable_int_ee_me_calibrated\hr_eval.json,NA,NA,NA,NA,1.016328396626846,1.9852190153633107,0.3016132298103066,0.4885709198922167,NA,NA,0.0,NA
+risk_attention_only,results\risk_attention_only\best_eval.json,1,1,-1.0113426551222802,1.4785127639770508,NA,NA,NA,NA,1.4785127639770508,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+risk_attention_only,results\risk_attention_only\eval_epoch_1.json,1,1,-1.0113426551222802,1.4785127639770508,NA,NA,NA,NA,1.4785127639770508,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\best_eval.json,10,10,0.5800242876873336,-1.8763603522227361,NA,NA,NA,NA,-1.8763603522227361,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_1.json,1,1,-3.730639315517255,1.1123743653297424,NA,NA,NA,NA,1.1123743653297424,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_10.json,10,10,0.5800242876873336,-1.8763603522227361,NA,NA,NA,NA,-1.8763603522227361,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_11.json,11,11,0.4332168162202036,-0.1241628565849402,NA,NA,NA,NA,-0.1241628565849402,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_12.json,12,12,0.2184566665628103,-0.7111471104316223,NA,NA,NA,NA,-0.7111471104316223,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_13.json,13,13,-0.07926305579073602,-0.024176423366253193,NA,NA,NA,NA,-0.024176423366253193,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_14.json,14,14,0.04237706168403839,-1.4960609949552095,NA,NA,NA,NA,-1.4960609949552095,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_15.json,15,15,-0.2229996353554326,-1.08943855877106,NA,NA,NA,NA,-1.08943855877106,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_16.json,16,16,-0.30823645578416364,-0.465471347173055,NA,NA,NA,NA,-0.465471347173055,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_17.json,17,17,-0.3191300896958932,-1.069969458457751,NA,NA,NA,NA,-1.069969458457751,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_18.json,18,18,-0.5650596525416028,-1.1967527579802733,NA,NA,NA,NA,-1.1967527579802733,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_19.json,19,19,-0.5305496787225734,0.3976582972667156,NA,NA,NA,NA,0.3976582972667156,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_2.json,2,2,-4.391811289933806,-1.0125883175776556,NA,NA,NA,NA,-1.0125883175776556,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_20.json,20,20,-0.7544912372887468,1.2772836822729845,NA,NA,NA,NA,1.2772836822729845,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_3.json,3,3,-4.252629462234135,0.8891063286707952,NA,NA,NA,NA,0.8891063286707952,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_4.json,4,4,-3.535933581810424,-1.33669935969206,NA,NA,NA,NA,-1.33669935969206,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_5.json,5,5,-2.2382282591398868,-1.1222140483367138,NA,NA,NA,NA,-1.1222140483367138,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_6.json,6,6,-0.9044376691626437,-0.4586824839695906,NA,NA,NA,NA,-0.4586824839695906,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_7.json,7,7,-0.2405806486833029,-1.083132231846834,NA,NA,NA,NA,-1.083132231846834,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_8.json,8,8,0.5045867459068085,-1.8374462616749299,NA,NA,NA,NA,-1.8374462616749299,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\eval_epoch_9.json,9,9,0.49106548485143225,-1.354792472261649,NA,NA,NA,NA,-1.354792472261649,False,0.0,NA
+risk_attention_only_int_ee_me,results\risk_attention_only_int_ee_me\hr_eval.json,NA,NA,NA,NA,0.7939569883024576,1.548143854642488,0.28545269811588764,0.484529858841986,NA,NA,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\best_eval.json,20,20,0.3237034881581141,-2.1311626323522668,NA,NA,NA,NA,-2.1311626323522668,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_1.json,1,1,-3.5680845176707434,-1.0416741554553692,NA,NA,NA,NA,-1.0416741554553692,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_10.json,10,10,0.5655677025544577,-1.7487410197082238,NA,NA,NA,NA,-1.7487410197082238,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_11.json,11,11,0.6482998039469373,-1.3790105764682477,NA,NA,NA,NA,-1.3790105764682477,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_12.json,12,12,0.5861489106822946,-1.5980026851861904,NA,NA,NA,NA,-1.5980026851861904,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_13.json,13,13,0.5278269731798652,-1.7084090212980907,NA,NA,NA,NA,-1.7084090212980907,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_14.json,14,14,0.5466648986219694,-1.920549200131343,NA,NA,NA,NA,-1.920549200131343,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_15.json,15,15,0.4093909250291366,-2.116601653588124,NA,NA,NA,NA,-2.116601653588124,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_16.json,16,16,0.4525878822337316,-1.928080344811464,NA,NA,NA,NA,-1.928080344811464,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_17.json,17,17,0.3748096007874558,-1.9754104576049707,NA,NA,NA,NA,-1.9754104576049707,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_18.json,18,18,0.3326609507619336,-1.7896867363880842,NA,NA,NA,NA,-1.7896867363880842,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_19.json,19,19,0.36565701455377336,-1.8144723925835047,NA,NA,NA,NA,-1.8144723925835047,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_2.json,2,2,-4.141641519589131,-1.245142548894271,NA,NA,NA,NA,-1.245142548894271,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_20.json,20,20,0.3237034881581141,-2.1311626323522668,NA,NA,NA,NA,-2.1311626323522668,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_3.json,3,3,-4.3250984942446875,-1.2489162790469635,NA,NA,NA,NA,-1.2489162790469635,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_4.json,4,4,-3.7008499872751077,-1.8609081415029674,NA,NA,NA,NA,-1.8609081415029674,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_5.json,5,5,-2.6715861918539976,-1.5390495719053807,NA,NA,NA,NA,-1.5390495719053807,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_6.json,6,6,-1.2446867407367217,-2.0861213948482122,NA,NA,NA,NA,-2.0861213948482122,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_7.json,7,7,-0.1888761234017058,-1.7178212763407292,NA,NA,NA,NA,-1.7178212763407292,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_8.json,8,8,0.1436545835526962,-2.0510878087713933,NA,NA,NA,NA,-2.0510878087713933,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\eval_epoch_9.json,9,9,0.4698249234833531,-1.7308791409700344,NA,NA,NA,NA,-1.7308791409700344,False,0.0,NA
+risk_attention_only_int_ee_me_calibrated,results\risk_attention_only_int_ee_me_calibrated\hr_eval.json,NA,NA,NA,NA,0.8398285583775792,1.6209955764811024,0.2823368111147298,0.4732071172331798,NA,NA,0.0,NA
+risk_embedding_only,results\risk_embedding_only\best_eval.json,1,1,73.47514066696166,241.29185247421265,NA,NA,NA,NA,241.29185247421265,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+risk_embedding_only,results\risk_embedding_only\eval_epoch_1.json,1,1,73.47514066696166,241.29185247421265,NA,NA,NA,NA,241.29185247421265,True,1.0,semantic map rule is fallback-only; current risk mainly reflects dynamic/proximity risk
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\best_eval.json,13,13,0.2549598616594709,-1.6439218536401405,NA,NA,NA,NA,-1.6439218536401405,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_1.json,1,1,3.4990770190787717,-0.25967424114545185,NA,NA,NA,NA,-0.25967424114545185,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_10.json,10,10,0.5404475361275274,-0.64760678089582,NA,NA,NA,NA,-0.64760678089582,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_11.json,11,11,0.5443472968799442,-0.4469323983559242,NA,NA,NA,NA,-0.4469323983559242,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_12.json,12,12,0.4608240993329267,-0.1525652118218251,NA,NA,NA,NA,-0.1525652118218251,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_13.json,13,13,0.2549598616594709,-1.6439218536401405,NA,NA,NA,NA,-1.6439218536401405,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_14.json,14,14,0.1360528322571483,-1.3750541874995599,NA,NA,NA,NA,-1.3750541874995599,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_15.json,15,15,0.1331597240277509,-0.525645422629821,NA,NA,NA,NA,-0.525645422629821,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_16.json,16,16,-0.1960674957190146,-0.05803214873258884,NA,NA,NA,NA,-0.05803214873258884,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_17.json,17,17,-0.10444084092891416,-1.410459510026834,NA,NA,NA,NA,-1.410459510026834,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_18.json,18,18,-0.3083865442755502,-1.2698087413341572,NA,NA,NA,NA,-1.2698087413341572,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_19.json,19,19,-0.38275439512796244,-0.8092145201487418,NA,NA,NA,NA,-0.8092145201487418,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_2.json,2,2,-1.4291734066089439,-0.6333806140300555,NA,NA,NA,NA,-0.6333806140300555,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_20.json,20,20,-0.3361453037688186,-1.0539439091315637,NA,NA,NA,NA,-1.0539439091315637,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_3.json,3,3,-3.406243049898627,0.11670068899790446,NA,NA,NA,NA,0.11670068899790446,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_4.json,4,4,-2.919914842983864,1.3220232962033687,NA,NA,NA,NA,1.3220232962033687,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_5.json,5,5,-1.6611451403388764,-0.6225364559736007,NA,NA,NA,NA,-0.6225364559736007,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_6.json,6,6,-0.5270802535158295,-0.5745151944649525,NA,NA,NA,NA,-0.5745151944649525,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_7.json,7,7,0.05446285642059156,-1.2869520982106526,NA,NA,NA,NA,-1.2869520982106526,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_8.json,8,8,0.5528695823094032,-0.5166907677283654,NA,NA,NA,NA,-0.5166907677283654,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\eval_epoch_9.json,9,9,0.6956852081767674,-1.1730075356287835,NA,NA,NA,NA,-1.1730075356287835,False,0.0,NA
+risk_embedding_only_int_ee_me,results\risk_embedding_only_int_ee_me\hr_eval.json,NA,NA,NA,NA,0.8870684874655429,1.70199411121861,0.2852946143399187,0.46219475486744915,NA,NA,0.0,NA
