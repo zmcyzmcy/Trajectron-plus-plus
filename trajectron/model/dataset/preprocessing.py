@@ -63,6 +63,137 @@ def get_relative_robot_traj(env, state, node_traj, robot_traj, node_type, robot_
     return robot_traj_st_t
 
 
+def _scene_attr(scene, name, default=None):
+    if hasattr(scene, name):
+        return getattr(scene, name)
+    non_aug_scene = getattr(scene, 'non_aug_scene', None)
+    if non_aug_scene is not None and hasattr(non_aug_scene, name):
+        return getattr(non_aug_scene, name)
+    return default
+
+
+def _node_attr(node, name, default=None):
+    if hasattr(node, name):
+        return getattr(node, name)
+    non_aug_node = getattr(node, 'non_aug_node', None)
+    if non_aug_node is not None and hasattr(non_aug_node, name):
+        return getattr(non_aug_node, name)
+    return default
+
+
+def _node_get_optional(node, timestep_range, state, padding=np.nan):
+    try:
+        return node.get(timestep_range, state, padding=padding)
+    except Exception:
+        non_aug_node = getattr(node, 'non_aug_node', None)
+        if non_aug_node is not None:
+            try:
+                return non_aug_node.get(timestep_range, state, padding=padding)
+            except Exception:
+                return None
+    return None
+
+
+def _node_cached_polygon_optional(node, timestep_range):
+    cached = _node_attr(node, 'semantic_polygon_cached', None)
+    if not isinstance(cached, dict):
+        return None
+    cached_history = _node_attr(node, 'semantic_polygon_cached_history', None)
+    if not isinstance(cached_history, dict):
+        cached_history = cached
+    try:
+        tr, paddingl, paddingu = node.scene_ts_to_node_ts(timestep_range)
+    except Exception:
+        return None
+    length = int(timestep_range[1] - timestep_range[0] + 1)
+    result = {
+        'semantic_rule_source': cached.get('semantic_rule_source', 'polygon_drivable_area_v2_cached'),
+        'node_type': cached.get('node_type', str(getattr(node, 'type', None))),
+        'map_name': cached.get('map_name', None),
+        'layer': cached.get('layer', 'drivable_area'),
+        'fallback_reason': cached.get('fallback_reason', None),
+        'semantic_score': cached.get('semantic_score', 0.0),
+        'base_semantic_score': cached.get('base_semantic_score', cached.get('semantic_score', 0.0)),
+        'lane_aux_score': cached.get('lane_aux_score', 0.0),
+        'pedestrian_old_rule_score': cached.get('pedestrian_old_rule_score', cached.get('semantic_score', 0.0)),
+        'inside_drivable_count': cached.get('inside_drivable_count',
+                                            cached.get('vehicle_inside_drivable_count', 0)),
+        'outside_drivable_count': cached.get('outside_drivable_count',
+                                             cached.get('vehicle_outside_drivable_count', 0)),
+        'vehicle_inside_drivable_count': cached.get('vehicle_inside_drivable_count',
+                                                    cached.get('inside_drivable_count', 0)),
+        'vehicle_outside_drivable_count': cached.get('vehicle_outside_drivable_count',
+                                                     cached.get('outside_drivable_count', 0)),
+        'vehicle_on_lane_count': cached.get('vehicle_on_lane_count', 0),
+        'vehicle_on_lane_connector_count': cached.get('vehicle_on_lane_connector_count', 0),
+        'vehicle_off_lane_aux_count': cached.get('vehicle_off_lane_aux_count', 0),
+        'vehicle_lane_aux_valid_count': cached.get('vehicle_lane_aux_valid_count', 0),
+        'valid_checked_count': cached.get('valid_checked_count', 0),
+        'ped_on_walkway_count': cached.get('ped_on_walkway_count', 0),
+        'ped_on_crosswalk_count': cached.get('ped_on_crosswalk_count', 0),
+        'ped_on_ped_area_count': cached.get('ped_on_ped_area_count', 0),
+        'ped_on_ped_area_buffered_count': cached.get('ped_on_ped_area_buffered_count', 0),
+        'ped_near_ped_area_buffer_count': cached.get('ped_near_ped_area_buffer_count', 0),
+        'ped_on_road_segment_count': cached.get('ped_on_road_segment_count', 0),
+        'ped_on_lane_count': cached.get('ped_on_lane_count', 0),
+        'ped_on_drivable_area_count': cached.get('ped_on_drivable_area_count', 0),
+        'ped_on_vehicle_area_count': cached.get('ped_on_vehicle_area_count', 0),
+        'ped_invalid_count': cached.get('ped_invalid_count', 0),
+        'ped_invalid_buffered_count': cached.get('ped_invalid_buffered_count', 0),
+        'ped_buffer_recovered_count': cached.get('ped_buffer_recovered_count', 0),
+        'ped_unknown_area_count': cached.get('ped_unknown_area_count', 0),
+        'pedestrian_semantic_buffer_m': cached.get('pedestrian_semantic_buffer_m', 0.0),
+        'vehicle_lane_aux_min_speed_mps': cached.get('vehicle_lane_aux_min_speed_mps', None),
+        'risk_lane_aux_weight': cached.get('risk_lane_aux_weight', None),
+        'use_lane_aux_in_score': cached.get('use_lane_aux_in_score', None),
+        'speed_available': cached.get('speed_available', None),
+        'speed_unavailable': cached.get('speed_unavailable', None),
+        'length_matches_node_timesteps': cached.get('length_matches_node_timesteps', None),
+    }
+    flag_specs = (
+        ('valid', False, ('valid',)),
+        ('inside_drivable', False, ('inside_drivable', 'vehicle_inside_drivable')),
+        ('outside_drivable', False, ('outside_drivable', 'vehicle_outside_drivable')),
+        ('vehicle_inside_drivable', False, ('vehicle_inside_drivable', 'inside_drivable')),
+        ('vehicle_outside_drivable', False, ('vehicle_outside_drivable', 'outside_drivable')),
+        ('vehicle_on_lane', False, ('vehicle_on_lane',)),
+        ('vehicle_on_lane_connector', False, ('vehicle_on_lane_connector',)),
+        ('vehicle_off_lane_aux', False, ('vehicle_off_lane_aux',)),
+        ('vehicle_lane_aux_valid', False, ('vehicle_lane_aux_valid',)),
+        ('ped_on_walkway', False, ('ped_on_walkway',)),
+        ('ped_on_crosswalk', False, ('ped_on_crosswalk',)),
+        ('ped_on_ped_area', False, ('ped_on_ped_area',)),
+        ('ped_on_ped_area_buffered', False, ('ped_on_ped_area_buffered',)),
+        ('ped_near_ped_area_buffer', False, ('ped_near_ped_area_buffer',)),
+        ('ped_on_road_segment', False, ('ped_on_road_segment',)),
+        ('ped_on_lane', False, ('ped_on_lane',)),
+        ('ped_on_drivable_area', False, ('ped_on_drivable_area',)),
+        ('ped_on_vehicle_area', False, ('ped_on_vehicle_area',)),
+        ('ped_invalid', False, ('ped_invalid',)),
+        ('ped_invalid_buffered', False, ('ped_invalid_buffered',)),
+        ('ped_unknown_area', False, ('ped_unknown_area',)),
+    )
+    for key, fill_value, source_keys in flag_specs:
+        value = None
+        for source_key in source_keys:
+            if source_key in cached_history:
+                value = cached_history.get(source_key, None)
+                break
+        if value is None:
+            result[key] = None
+            continue
+        arr = np.asarray(value, dtype=bool)
+        if arr.shape[0] != node.timesteps:
+            result[key] = None
+            result['fallback_reason'] = 'cached_length_mismatch'
+            result['length_matches_node_timesteps'] = False
+            continue
+        padded = np.full((length,), fill_value=fill_value, dtype=bool)
+        padded[paddingl:length - paddingu] = arr[tr[0]:tr[1] + 1]
+        result[key] = padded
+    return result
+
+
 def get_node_timestep_data(env, scene, t, node, state, pred_state,
                            edge_types, max_ht, max_ft, hyperparams,
                            scene_graph=None):
@@ -107,9 +238,26 @@ def get_node_timestep_data(env, scene, t, node, state, pred_state,
     x_st_t = torch.tensor(x_st, dtype=torch.float)
     y_st_t = torch.tensor(y_st, dtype=torch.float)
 
+    semantic_context = {
+        'scene_id': scene.name,
+        'node_id': node.id,
+        'timestep': int(t),
+        'node_type': str(node.type),
+        'scene_map': scene.map.get(node.type) if scene.map is not None and node.type in scene.map else None,
+        'map_name': _scene_attr(scene, 'map_name', _node_attr(node, 'map_name', None)),
+        'location': _scene_attr(scene, 'location', None),
+        'scene_token': _scene_attr(scene, 'scene_token', _node_attr(node, 'scene_token', None)),
+        'global_reconstruction_method': _scene_attr(scene, 'global_reconstruction_method',
+                                                    _node_attr(node, 'global_reconstruction_method', None)),
+        'global_history': _node_get_optional(node, timestep_range_x, {'global_position': ['x', 'y']}),
+        'local_history': x[:, :2],
+        'polygon_cached_history': _node_cached_polygon_optional(node, timestep_range_x),
+    }
+
     # Neighbors
     neighbors_data_st = None
     neighbors_edge_value = None
+    neighbor_semantic_context = dict()
     if hyperparams['edge_encoding']:
         # Scene Graph
         scene_graph = scene.get_scene_graph(t,
@@ -121,6 +269,7 @@ def get_node_timestep_data(env, scene, t, node, state, pred_state,
         neighbors_edge_value = dict()
         for edge_type in edge_types:
             neighbors_data_st[edge_type] = list()
+            neighbor_semantic_context[edge_type] = list()
             # We get all nodes which are connected to the current node for the current timestep
             connected_nodes = scene_graph.get_neighbors(node, edge_type[1])
 
@@ -133,6 +282,26 @@ def get_node_timestep_data(env, scene, t, node, state, pred_state,
                 neighbor_state_np = connected_node.get(np.array([t - max_ht, t]),
                                                        state[connected_node.type],
                                                        padding=0.0)
+                neighbor_semantic_context[edge_type].append({
+                    'scene_id': scene.name,
+                    'node_id': connected_node.id,
+                    'timestep': int(t),
+                    'node_type': str(connected_node.type),
+                    'map_name': _scene_attr(scene, 'map_name', _node_attr(connected_node, 'map_name', None)),
+                    'location': _scene_attr(scene, 'location', None),
+                    'scene_token': _scene_attr(scene, 'scene_token', _node_attr(connected_node, 'scene_token', None)),
+                    'global_reconstruction_method': _scene_attr(scene, 'global_reconstruction_method',
+                                                                _node_attr(connected_node, 'global_reconstruction_method', None)),
+                    'scene_map': scene.map.get(connected_node.type)
+                    if scene.map is not None and connected_node.type in scene.map else None,
+                    'history': neighbor_state_np,
+                    'global_history': _node_get_optional(connected_node,
+                                                         np.array([t - max_ht, t]),
+                                                         {'global_position': ['x', 'y']}),
+                    'local_history': neighbor_state_np[:, :2],
+                    'polygon_cached_history': _node_cached_polygon_optional(connected_node,
+                                                                            np.array([t - max_ht, t])),
+                })
 
                 # Make State relative to node where neighbor and node have same state
                 _, std = env.get_standardize_params(state[connected_node.type], node_type=connected_node.type)
@@ -148,6 +317,7 @@ def get_node_timestep_data(env, scene, t, node, state, pred_state,
 
                 neighbor_state = torch.tensor(neighbor_state_np_st, dtype=torch.float)
                 neighbors_data_st[edge_type].append(neighbor_state)
+    semantic_context['neighbor_context'] = neighbor_semantic_context
 
     # Robot
     robot_traj_st_t = None
@@ -189,7 +359,7 @@ def get_node_timestep_data(env, scene, t, node, state, pred_state,
             map_tuple = (scene_map, map_point, heading_angle, patch_size)
 
     return (first_history_index, x_t, y_t, x_st_t, y_st_t, neighbors_data_st,
-            neighbors_edge_value, robot_traj_st_t, map_tuple)
+            neighbors_edge_value, robot_traj_st_t, map_tuple, semantic_context)
 
 
 def get_timesteps_data(env, scene, t, node_type, state, pred_state,

@@ -1,0 +1,5 @@
+{
+  "base_config": "configs/train_risk_attention_gated_int_ee_me_semantic_polygon_ped_lane_cached.json",
+  "experiment_name": "risk_attention_gated_init15_int_ee_me_semantic_polygon_ped_lane_cached",
+  "risk_gate_init_bias": 1.5
+}

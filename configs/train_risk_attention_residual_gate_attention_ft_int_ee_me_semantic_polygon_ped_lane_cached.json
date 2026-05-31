@@ -1,0 +1,23 @@
+{
+  "base_config": "configs/train_risk_attention_only_int_ee_me_semantic_polygon_ped_lane_cached.json",
+  "experiment_name": "risk_attention_residual_gate_attention_ft_int_ee_me_semantic_polygon_ped_lane_cached",
+  "use_risk_attention": true,
+  "use_risk_field": false,
+  "use_risk_embedding": false,
+  "use_risk_weighted_loss": false,
+  "use_learnable_risk_gate": true,
+  "risk_gate_type": "residual_tanh",
+  "risk_gate_delta_scale": 0.2,
+  "risk_gate_zero_init": true,
+  "risk_gate_mode": "feature_only",
+  "risk_gate_hidden_dim": 16,
+  "risk_gate_dropout": 0.1,
+  "risk_gate_input_dim": 4,
+  "semantic_score_variant": "raw",
+  "semantic_rule_source": "polygon_vehicle_pedestrian_lane_v1_cached",
+  "record_on_point_training_calls": 0,
+  "load_checkpoint": "checkpoints/risk_attention_only_int_ee_me_semantic_polygon_ped_lane_cached_best.pt",
+  "train_gate_only": false,
+  "freeze_backbone": true,
+  "freeze_attention_except_gate": false
+}

@@ -1,0 +1,18 @@
+{
+  "base_config": "configs/train_risk_attention_residual_gate_attention_ft_int_ee_me_semantic_polygon_ped_lane_cached.json",
+  "experiment_name": "risk_attention_residual_gate_attention_ft_restored_int_ee_me_semantic_polygon_ped_lane_cached",
+  "load_checkpoint": "checkpoints/restored_risk_attention_only_int_ee_me_semantic_polygon_ped_lane_cached_best.pt",
+  "use_risk_attention": true,
+  "use_risk_field": false,
+  "use_risk_embedding": false,
+  "use_risk_weighted_loss": false,
+  "use_learnable_risk_gate": true,
+  "risk_gate_type": "residual_tanh",
+  "risk_gate_delta_scale": 0.2,
+  "risk_gate_zero_init": true,
+  "semantic_score_variant": "raw",
+  "record_on_point_training_calls": 0,
+  "freeze_backbone": true,
+  "train_gate_only": false,
+  "freeze_attention_except_gate": false
+}

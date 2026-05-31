@@ -1,0 +1,22 @@
+{
+  "base_config": "configs/train_int_ee_me.json",
+  "experiment_name": "risk_feature_attention_int_ee_me_semantic_polygon_ped_cached",
+  "train_data_dict": "nuScenes_train_mini_full_semantic_polygon_ped_cached.pkl",
+  "eval_data_dict": "nuScenes_val_mini_full_semantic_polygon_ped_cached.pkl",
+  "learning_rate": 0.0001,
+  "use_risk_module": true,
+  "use_risk_embedding": true,
+  "use_risk_attention": true,
+  "use_risk_weighted_loss": false,
+  "risk_embedding_dim": 16,
+  "semantic_rule_source": "polygon_vehicle_pedestrian_v1_cached",
+  "pedestrian_semantic_buffer_m": 0.0,
+  "risk_semantic_weight": 0.1,
+  "risk_dynamic_weight": 0.4,
+  "risk_proximity_weight": 0.2,
+  "risk_attention_bias_max": 1.0,
+  "risk_attention_gamma_init": 0.0,
+  "risk_warmup_epochs": 10,
+  "risk_loss_lambda": 0.0,
+  "high_risk_threshold": 0.5
+}

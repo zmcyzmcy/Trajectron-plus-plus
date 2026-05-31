@@ -265,7 +265,20 @@ class MultimodalGenerativeCVAE(object):
                                        neighbor_state_dim=neighbor_state_length,
                                        hidden_dim=self.hyperparams['enc_rnn_dim_edge'],
                                        bias_max=self.hyperparams.get('risk_attention_bias_max', 2.0),
-                                       gamma_init=self.hyperparams.get('risk_attention_gamma_init', 0.0)))
+                                       gamma_init=self.hyperparams.get('risk_attention_gamma_init', 0.0),
+                                       use_risk_field=self.hyperparams.get('use_risk_field', False),
+                                       field_beta=self.hyperparams.get('risk_attention_beta', 1.0),
+                                       risk_field_bias_mode=self.hyperparams.get('risk_field_bias_mode', 'raw'),
+                                       risk_bias_clip=self.hyperparams.get('risk_bias_clip', 0.1),
+                                       use_learnable_risk_gate=self.hyperparams.get('use_learnable_risk_gate', False),
+                                       risk_gate_mode=self.hyperparams.get('risk_gate_mode', 'feature_only'),
+                                       risk_gate_hidden_dim=self.hyperparams.get('risk_gate_hidden_dim', 16),
+                                       risk_gate_dropout=self.hyperparams.get('risk_gate_dropout', 0.1),
+                                       risk_gate_init_bias=self.hyperparams.get('risk_gate_init_bias', 3.0),
+                                       risk_gate_type=self.hyperparams.get('risk_gate_type', 'sigmoid'),
+                                       risk_gate_delta_scale=self.hyperparams.get('risk_gate_delta_scale', 0.2),
+                                       risk_gate_zero_init=self.hyperparams.get('risk_gate_zero_init', False),
+                                       risk_gate_input_dim=self.hyperparams.get('risk_gate_input_dim', 4)))
 
             if self.hyperparams['edge_state_combine_method'] == 'pointnet':
                 self.add_submodule(edge_type + '/pointnet_encoder',
@@ -401,12 +414,13 @@ class MultimodalGenerativeCVAE(object):
                                neighbors,
                                neighbors_edge_value,
                                robot,
-                               map) -> (torch.Tensor,
-                                        torch.Tensor,
-                                        torch.Tensor,
-                                        torch.Tensor,
-                                        torch.Tensor,
-                                        torch.Tensor):
+                               map,
+                               semantic_context=None) -> (torch.Tensor,
+                                                          torch.Tensor,
+                                                          torch.Tensor,
+                                                          torch.Tensor,
+                                                          torch.Tensor,
+                                                          torch.Tensor):
         """
         Encodes input and output tensors for node and robot.
 
@@ -469,7 +483,8 @@ class MultimodalGenerativeCVAE(object):
             risk_score = self.aqm(node_history,
                                   agent_type=self.node_type,
                                   map_patches=map if type(map) == torch.Tensor else None,
-                                  neighbor_histories=neighbors_for_proximity)
+                                  neighbor_histories=neighbors_for_proximity,
+                                  semantic_context=semantic_context)
             self.last_aqm_debug = dict(getattr(self.aqm, 'last_debug', {}) or {})
             if torch.isnan(risk_score).any() or torch.isinf(risk_score).any():
                 print(f"[Risk Warning] {self.node_type} risk_score contains NaN/inf; replacing non-finite values with 0.")
@@ -501,6 +516,34 @@ class MultimodalGenerativeCVAE(object):
             node_edges_encoded = list()
             for edge_type in self.edge_types:
                 # Encode edges for given edge type
+                edge_semantic_context = None
+                if semantic_context is not None:
+                    neighbor_contexts = semantic_context.get('neighbor_context', None)
+                    if isinstance(neighbor_contexts, list):
+                        edge_semantic_context = [
+                            item.get(edge_type, []) if isinstance(item, dict) else []
+                            for item in neighbor_contexts
+                        ]
+                elif isinstance(neighbor_contexts, dict):
+                    edge_semantic_context = neighbor_contexts.get(edge_type, None)
+
+                source_risk_scores = None
+                source_risk_components = None
+                if self.use_risk_attention:
+                    if self.hyperparams.get('use_learnable_risk_gate', False):
+                        source_risk_scores, source_risk_components = self.aqm.score_neighbor_list(
+                            neighbors[edge_type],
+                            agent_type=edge_type[1],
+                            device=self.device,
+                            semantic_context=edge_semantic_context,
+                            return_components=True)
+                    else:
+                        source_risk_scores = self.aqm.score_neighbor_list(
+                            neighbors[edge_type],
+                            agent_type=edge_type[1],
+                            device=self.device,
+                            semantic_context=edge_semantic_context)
+
                 encoded_edges_type = self.encode_edge(mode,
                                                       node_history,
                                                       node_history_st,
@@ -508,10 +551,10 @@ class MultimodalGenerativeCVAE(object):
                                                       neighbors[edge_type],
                                                       neighbors_edge_value[edge_type],
                                                       first_history_indices,
-                                                      self.aqm.score_neighbor_list(neighbors[edge_type],
-                                                                                   agent_type=edge_type[1],
-                                                                                   device=self.device)
-                                                      if self.use_risk_attention else None)
+                                                      source_risk_scores,
+                                                      target_risk_scores=risk_score
+                                                      if self.use_risk_attention else None,
+                                                      source_risk_components=source_risk_components)
                 node_edges_encoded.append(encoded_edges_type)  # List of [bs/nbs, enc_rnn_dim]
             #####################
             # Encode Node Edges #
@@ -603,7 +646,9 @@ class MultimodalGenerativeCVAE(object):
                     neighbors,
                     neighbors_edge_value,
                     first_history_indices,
-                    source_risk_scores=None):
+                    source_risk_scores=None,
+                    target_risk_scores=None,
+                    source_risk_components=None):
 
         max_hl = self.hyperparams['maximum_history_length']
 
@@ -619,7 +664,11 @@ class MultimodalGenerativeCVAE(object):
 
         if self.use_risk_attention and source_risk_scores is not None:
             risk_attention = self.node_modules[DirectedEdge.get_str_from_types(*edge_type) + '/risk_attention']
-            combined_neighbors = risk_attention(node_history_st, neighbors, source_risk_scores)
+            combined_neighbors = risk_attention(node_history_st,
+                                                neighbors,
+                                                source_risk_scores,
+                                                target_risk_scores=target_risk_scores,
+                                                source_risk_components=source_risk_components)
             self.last_risk_debug[DirectedEdge.get_str_from_types(*edge_type)] = risk_attention.last_debug
             if self.hyperparams['dynamic_edges'] == 'yes':
                 edge_masks = []
@@ -1051,7 +1100,8 @@ class MultimodalGenerativeCVAE(object):
                    neighbors_edge_value,
                    robot,
                    map,
-                   prediction_horizon) -> torch.Tensor:
+                   prediction_horizon,
+                   semantic_context=None) -> torch.Tensor:
         """
         Calculates the training loss for a batch.
 
@@ -1079,7 +1129,8 @@ class MultimodalGenerativeCVAE(object):
                                                                      neighbors=neighbors,
                                                                      neighbors_edge_value=neighbors_edge_value,
                                                                      robot=robot,
-                                                                     map=map)
+                                                                     map=map,
+                                                                     semantic_context=semantic_context)
 
         z, kl = self.encoder(mode, x, y_e)
         log_p_y_xz = self.decoder(mode, x, x_nr_t, y, y_r, n_s_t0, z,
@@ -1128,7 +1179,8 @@ class MultimodalGenerativeCVAE(object):
                   neighbors_edge_value,
                   robot,
                   map,
-                  prediction_horizon) -> torch.Tensor:
+                  prediction_horizon,
+                  semantic_context=None) -> torch.Tensor:
         """
         Calculates the evaluation loss for a batch.
 
@@ -1157,7 +1209,8 @@ class MultimodalGenerativeCVAE(object):
                                                                      neighbors=neighbors,
                                                                      neighbors_edge_value=neighbors_edge_value,
                                                                      robot=robot,
-                                                                     map=map)
+                                                                     map=map,
+                                                                     semantic_context=semantic_context)
 
         num_components = self.hyperparams['N'] * self.hyperparams['K']
         ### Importance sampled NLL estimate
@@ -1184,6 +1237,7 @@ class MultimodalGenerativeCVAE(object):
                 map,
                 prediction_horizon,
                 num_samples,
+                semantic_context=None,
                 z_mode=False,
                 gmm_mode=False,
                 full_dist=True,
@@ -1218,7 +1272,8 @@ class MultimodalGenerativeCVAE(object):
                                                                    neighbors=neighbors,
                                                                    neighbors_edge_value=neighbors_edge_value,
                                                                    robot=robot,
-                                                                   map=map)
+                                                                   map=map,
+                                                                   semantic_context=semantic_context)
 
         self.latent.p_dist = self.p_z_x(mode, x)
         z, num_samples, num_components = self.latent.sample_p(num_samples,

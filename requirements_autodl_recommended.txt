@@ -1,0 +1,23 @@
+# AutoDL 4090D Linux recommended dependencies for this Trajectron++ project.
+# Install PyTorch separately before this file, e.g.:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+numpy>=1.23,<2.1
+pandas>=1.5,<2.4
+scipy>=1.9,<1.14
+scikit-learn>=1.1,<1.7
+matplotlib>=3.5,<3.10
+seaborn>=0.12,<0.14
+dill>=0.3.6
+tqdm>=4.60
+tensorboardX>=2.6
+nuscenes-devkit==1.0.6
+pyquaternion==0.9.5
+shapely>=2.0,<2.1
+opencv-python-headless>=4.8
+Pillow>=9.0,<12
+ncls>=0.0.68
+orjson>=3.9
+cachetools>=4.2
+descartes>=1.1
+motmetrics>=1.4

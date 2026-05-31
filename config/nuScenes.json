@@ -64,6 +64,26 @@
   "z_logit_clip_crossover": 300,
   "z_logit_clip_divisor": 5,
 
+  "use_risk_module": false,
+  "use_risk_attention": false,
+  "use_risk_embedding": false,
+  "use_risk_weighted_loss": false,
+  "risk_semantic_weight": 0.0,
+  "risk_dynamic_weight": 1.0,
+  "risk_proximity_weight": 1.0,
+  "risk_loss_lambda": 1.0,
+  "risk_embedding_dim": 8,
+  "risk_attention_bias_max": 2.0,
+  "risk_attention_gamma_init": 0.0,
+  "risk_warmup_epochs": 0,
+  "vehicle_acc_threshold": 4.0,
+  "vehicle_jerk_threshold": 8.0,
+  "vehicle_yaw_rate_threshold": 0.7,
+  "pedestrian_acc_threshold": 3.0,
+  "pedestrian_jerk_threshold": 6.0,
+  "proximity_sigma": 2.0,
+  "high_risk_threshold": 0.5,
+
   "dynamic": {
     "PEDESTRIAN": {
       "name": "SingleIntegrator",

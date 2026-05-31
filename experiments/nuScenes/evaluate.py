@@ -14,7 +14,12 @@ from model.trajectron import Trajectron
 import evaluation
 import utils
 from scipy.interpolate import RectBivariateSpline
+if torch.cuda.is_available():
+    device = torch.device("cuda:0")
+else:
+    device = torch.device("cpu")
 
+print(f"Using device: {device}")
 seed = 0
 np.random.seed(seed)
 torch.manual_seed(seed)
@@ -51,12 +56,12 @@ def compute_road_violations(predicted_trajs, map, channel):
 
 
 def load_model(model_dir, env, ts=100):
-    model_registrar = ModelRegistrar(model_dir, 'cpu')
+    model_registrar = ModelRegistrar(model_dir, device)
     model_registrar.load_models(ts)
     with open(os.path.join(model_dir, 'config.json'), 'r') as config_json:
         hyperparams = json.load(config_json)
 
-    trajectron = Trajectron(model_registrar, hyperparams, None, 'cpu')
+    trajectron = Trajectron(model_registrar, hyperparams, None, device)
 
     trajectron.set_environment(env)
     trajectron.set_annealing_params()

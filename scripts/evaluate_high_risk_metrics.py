@@ -18,7 +18,7 @@ if TRAJECTRON_ROOT not in sys.path:
 from evaluation.evaluation import compute_ade, compute_fde  # noqa: E402
 from model.dataset import get_timesteps_data  # noqa: E402
 from model.model_registrar import ModelRegistrar  # noqa: E402
-from model.trajectron import Trajectron  # noqa: E402
+from model.trajectron import Trajectron, unpack_batch  # noqa: E402
 from utils import prediction_output_to_trajectories  # noqa: E402
 
 
@@ -41,6 +41,12 @@ RISK_SCORE_FIELDS = [
     'semantic_score',
     'dynamic_score',
     'proximity_score',
+    'semantic_risk_normalized',
+    'dynamic_risk_normalized',
+    'proximity_risk_normalized',
+    'weighted_semantic_contribution',
+    'weighted_dynamic_contribution',
+    'weighted_proximity_contribution',
     'semantic_risk_fallback_ratio',
 ]
 
@@ -163,6 +169,7 @@ def predict_scene_with_risk(trajectron,
                                    hyperparams=trajectron.hyperparams)
         if batch is None:
             continue
+        batch_data, nodes, timesteps_o = batch
 
         (first_history_index,
          x_t,
@@ -172,7 +179,8 @@ def predict_scene_with_risk(trajectron,
          neighbors_data_st,
          neighbors_edge_value,
          robot_traj_st_t,
-         map_data), nodes, timesteps_o = batch
+         map_data,
+         semantic_context) = unpack_batch(batch_data)
 
         x = x_t.to(trajectron.device)
         x_st_t = x_st_t.to(trajectron.device)
@@ -188,6 +196,7 @@ def predict_scene_with_risk(trajectron,
                                     neighbors_edge_value=neighbors_edge_value,
                                     robot=robot_traj_st_t,
                                     map=map_data,
+                                    semantic_context=semantic_context,
                                     prediction_horizon=ph,
                                     num_samples=num_samples,
                                     z_mode=False,
@@ -224,6 +233,12 @@ def predict_scene_with_risk(trajectron,
                 'semantic_score': tensor_item(aqm_debug.get('semantic_score', None), i),
                 'dynamic_score': tensor_item(aqm_debug.get('dynamic_score', None), i),
                 'proximity_score': tensor_item(aqm_debug.get('proximity_score', None), i),
+                'semantic_risk_normalized': tensor_item(aqm_debug.get('semantic_risk_normalized', None), i),
+                'dynamic_risk_normalized': tensor_item(aqm_debug.get('dynamic_risk_normalized', None), i),
+                'proximity_risk_normalized': tensor_item(aqm_debug.get('proximity_risk_normalized', None), i),
+                'weighted_semantic_contribution': tensor_item(aqm_debug.get('weighted_semantic_contribution', None), i),
+                'weighted_dynamic_contribution': tensor_item(aqm_debug.get('weighted_dynamic_contribution', None), i),
+                'weighted_proximity_contribution': tensor_item(aqm_debug.get('weighted_proximity_contribution', None), i),
                 'semantic_risk_fallback_ratio': semantic_fallback,
             })
         batch_index += 1

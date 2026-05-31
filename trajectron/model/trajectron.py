@@ -4,6 +4,28 @@ from model.mgcvae import MultimodalGenerativeCVAE
 from model.dataset import get_timesteps_data, restore
 
 
+def unpack_batch(batch):
+    semantic_context = None
+    if len(batch) == 10:
+        (first_history_index,
+         x_t, y_t, x_st_t, y_st_t,
+         neighbors_data_st,
+         neighbors_edge_value,
+         robot_traj_st_t,
+         map,
+         semantic_context) = batch
+    else:
+        (first_history_index,
+         x_t, y_t, x_st_t, y_st_t,
+         neighbors_data_st,
+         neighbors_edge_value,
+         robot_traj_st_t,
+         map) = batch
+    return (first_history_index, x_t, y_t, x_st_t, y_st_t,
+            neighbors_data_st, neighbors_edge_value, robot_traj_st_t,
+            map, semantic_context)
+
+
 class Trajectron(object):
     def __init__(self, model_registrar,
                  hyperparams, log_writer,
@@ -75,7 +97,8 @@ class Trajectron(object):
          neighbors_data_st,
          neighbors_edge_value,
          robot_traj_st_t,
-         map) = batch
+         map,
+         semantic_context) = unpack_batch(batch)
 
         x = x_t.to(self.device)
         y = y_t.to(self.device)
@@ -97,6 +120,7 @@ class Trajectron(object):
                                 neighbors_edge_value=restore(neighbors_edge_value),
                                 robot=robot_traj_st_t,
                                 map=map,
+                                semantic_context=restore(semantic_context),
                                 prediction_horizon=self.ph)
 
         return loss
@@ -107,7 +131,8 @@ class Trajectron(object):
          neighbors_data_st,
          neighbors_edge_value,
          robot_traj_st_t,
-         map) = batch
+         map,
+         semantic_context) = unpack_batch(batch)
 
         x = x_t.to(self.device)
         y = y_t.to(self.device)
@@ -129,6 +154,7 @@ class Trajectron(object):
                               neighbors_edge_value=restore(neighbors_edge_value),
                               robot=robot_traj_st_t,
                               map=map,
+                              semantic_context=restore(semantic_context),
                               prediction_horizon=self.ph)
 
         return nll.cpu().detach().numpy()
@@ -160,12 +186,14 @@ class Trajectron(object):
             # There are no nodes of type present for timestep
             if batch is None:
                 continue
+            batch_data, nodes, timesteps_o = batch
             (first_history_index,
              x_t, y_t, x_st_t, y_st_t,
              neighbors_data_st,
              neighbors_edge_value,
              robot_traj_st_t,
-             map), nodes, timesteps_o = batch
+             map,
+             semantic_context) = unpack_batch(batch_data)
 
             x = x_t.to(self.device)
             x_st_t = x_st_t.to(self.device)
@@ -182,6 +210,7 @@ class Trajectron(object):
                                         neighbors_edge_value=neighbors_edge_value,
                                         robot=robot_traj_st_t,
                                         map=map,
+                                        semantic_context=restore(semantic_context),
                                         prediction_horizon=ph,
                                         num_samples=num_samples,
                                         z_mode=z_mode,

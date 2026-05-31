@@ -1,0 +1,15 @@
+{
+  "base_config": "configs/train_risk_field_attention_int_ee_me_semantic_polygon_ped_lane_cached.json",
+  "experiment_name": "risk_field_attention_centered_int_ee_me_semantic_polygon_ped_lane_cached",
+  "use_risk_field": true,
+  "risk_field_bias_mode": "centered",
+  "risk_attention_beta": 0.3,
+  "risk_bias_clip": 0.1,
+  "risk_semantic_weight": 0.4,
+  "risk_dynamic_weight": 0.4,
+  "risk_proximity_weight": 0.2,
+  "use_risk_embedding": false,
+  "use_risk_weighted_loss": false,
+  "semantic_rule_source": "polygon_vehicle_pedestrian_lane_v1_cached",
+  "record_on_point_training_calls": 0
+}

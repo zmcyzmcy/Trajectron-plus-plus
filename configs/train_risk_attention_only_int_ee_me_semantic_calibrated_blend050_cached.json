@@ -1,0 +1,12 @@
+{
+  "base_config": "configs/train_risk_attention_only_int_ee_me_semantic_polygon_ped_lane_cached.json",
+  "experiment_name": "risk_attention_only_int_ee_me_semantic_calibrated_blend050_cached",
+  "semantic_score_variant": "calibrated",
+  "semantic_calibrated_score_paths": {
+    "train": "results/semantic_rule_calibration/calibrated_semantic_scores_train.csv",
+    "val": "results/semantic_rule_calibration/calibrated_semantic_scores_val.csv"
+  },
+  "semantic_calibrated_blend_alpha": 0.5,
+  "semantic_calibrated_min_hit_rate": 0.95,
+  "record_on_point_training_calls": 0
+}
