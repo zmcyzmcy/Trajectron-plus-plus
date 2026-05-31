@@ -335,6 +335,7 @@ coverage.xml
 *.py,cover
 .hypothesis/
 .pytest_cache/
+pytest-cache-files-*/
 
 # Translations
 *.mo
@@ -384,6 +385,7 @@ celerybeat-schedule
 
 # Environments
 .env
+.conda/
 .venv
 env/
 venv/
@@ -408,4 +410,27 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Local datasets and processed data
+experiments/nuScenes/v1.0-mini/
+experiments/processed/
+experiments/pedestrians/raw/
+
+# Generated experiment outputs
+results/
+checkpoints/
+checkpoints_archive/
+results_archive/
+logs_archive/
+recovery_backups/
+snapshots/
+
+# Binary model/data artifacts
+*.pkl
+*.pt
+*.pth
+*.ckpt
+
+# Local editor/cache
+.vscode/
 
