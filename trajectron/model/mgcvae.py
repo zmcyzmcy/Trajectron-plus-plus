@@ -265,7 +265,7 @@ class MultimodalGenerativeCVAE(object):
                                        neighbor_state_dim=neighbor_state_length,
                                        hidden_dim=self.hyperparams['enc_rnn_dim_edge'],
                                        bias_max=self.hyperparams.get('risk_attention_bias_max', 2.0),
-                                       gamma_init=self.hyperparams.get('risk_attention_gamma_init', 0.0),
+                                       gamma_init=self.hyperparams.get('risk_attention_gamma_init', -5.0),
                                        use_risk_field=self.hyperparams.get('use_risk_field', False),
                                        field_beta=self.hyperparams.get('risk_attention_beta', 1.0),
                                        risk_field_bias_mode=self.hyperparams.get('risk_field_bias_mode', 'raw'),
@@ -274,11 +274,14 @@ class MultimodalGenerativeCVAE(object):
                                        risk_gate_mode=self.hyperparams.get('risk_gate_mode', 'feature_only'),
                                        risk_gate_hidden_dim=self.hyperparams.get('risk_gate_hidden_dim', 16),
                                        risk_gate_dropout=self.hyperparams.get('risk_gate_dropout', 0.1),
-                                       risk_gate_init_bias=self.hyperparams.get('risk_gate_init_bias', 3.0),
+                                       risk_gate_init_bias=self.hyperparams.get('risk_gate_init_bias', -2.0),
                                        risk_gate_type=self.hyperparams.get('risk_gate_type', 'sigmoid'),
                                        risk_gate_delta_scale=self.hyperparams.get('risk_gate_delta_scale', 0.2),
                                        risk_gate_zero_init=self.hyperparams.get('risk_gate_zero_init', False),
-                                       risk_gate_input_dim=self.hyperparams.get('risk_gate_input_dim', 4)))
+                                       risk_gate_input_dim=self.hyperparams.get('risk_gate_input_dim', 4),
+                                       risk_fusion_mode=self.hyperparams.get(
+                                           'risk_fusion_mode', 'post_softmax_gating'),
+                                       risk_factor_max=self.hyperparams.get('risk_factor_max', 2.0)))
 
             if self.hyperparams['edge_state_combine_method'] == 'pointnet':
                 self.add_submodule(edge_type + '/pointnet_encoder',

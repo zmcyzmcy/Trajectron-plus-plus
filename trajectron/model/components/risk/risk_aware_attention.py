@@ -33,7 +33,7 @@ class RiskAwareGraphAttention(nn.Module):
                  neighbor_state_dim,
                  hidden_dim,
                  bias_max=2.0,
-                 gamma_init=0.0,
+                 gamma_init=-5.0,
                  use_risk_field=False,
                  field_beta=1.0,
                  risk_field_bias_mode='raw',
@@ -42,11 +42,13 @@ class RiskAwareGraphAttention(nn.Module):
                  risk_gate_mode='feature_only',
                  risk_gate_hidden_dim=16,
                  risk_gate_dropout=0.1,
-                 risk_gate_init_bias=3.0,
+                 risk_gate_init_bias=-2.0,
                  risk_gate_type='sigmoid',
                  risk_gate_delta_scale=0.2,
                  risk_gate_zero_init=False,
-                 risk_gate_input_dim=4):
+                 risk_gate_input_dim=4,
+                 risk_fusion_mode='post_softmax_gating',
+                 risk_factor_max=2.0):
         super(RiskAwareGraphAttention, self).__init__()
         self.target_proj = nn.Linear(target_state_dim, hidden_dim)
         self.neighbor_proj = nn.Linear(neighbor_state_dim, hidden_dim)
@@ -60,6 +62,10 @@ class RiskAwareGraphAttention(nn.Module):
         self.risk_gate_mode = str(risk_gate_mode or 'feature_only').lower()
         self.risk_gate_type = str(risk_gate_type or 'sigmoid').lower()
         self.risk_gate_input_dim = int(risk_gate_input_dim)
+        self.risk_fusion_mode = str(risk_fusion_mode or 'post_softmax_gating').lower()
+        self.risk_factor_max = float(risk_factor_max)
+        if self.risk_fusion_mode not in ('logit_add', 'post_softmax_gating'):
+            raise ValueError(f'Unsupported risk_fusion_mode: {risk_fusion_mode}')
         self.risk_gate = None
         if self.use_learnable_risk_gate:
             self.risk_gate = RiskGate(
@@ -147,6 +153,7 @@ class RiskAwareGraphAttention(nn.Module):
         debug_risk_gate_delta = []
         debug_risk_gate_features = []
         debug_total_added_bias = []
+        debug_risk_factor = []
         debug_edge_risk = []
         debug_batch_index = []
         gate_feature_dim = self.risk_gate_input_dim if self.use_learnable_risk_gate else None
@@ -250,7 +257,17 @@ class RiskAwareGraphAttention(nn.Module):
                     risk_bias = legacy_bias
                     gated_bias = torch.zeros_like(legacy_bias)
 
-            alpha = F.softmax(base_logit + risk_bias, dim=0)
+            if self.risk_fusion_mode == 'post_softmax_gating':
+                base_alpha = F.softmax(base_logit, dim=0)
+                risk_factor = torch.clamp(
+                    1.0 + risk_bias,
+                    min=1e-6,
+                    max=self.risk_factor_max)
+                alpha = base_alpha * risk_factor
+                alpha = alpha / torch.clamp(alpha.sum(dim=0, keepdim=True), min=1e-12)
+            else:
+                risk_factor = torch.ones_like(risk_bias)
+                alpha = F.softmax(base_logit + risk_bias, dim=0)
             combined[batch_idx] = torch.sum(alpha.view(-1, 1, 1) * neighbor_tensor, dim=0)
 
             debug_alpha.append(alpha.detach())
@@ -261,6 +278,7 @@ class RiskAwareGraphAttention(nn.Module):
             debug_legacy_bias.append(legacy_bias.detach())
             debug_gated_bias.append(gated_bias.detach())
             debug_total_added_bias.append(risk_bias.detach())
+            debug_risk_factor.append(risk_factor.detach())
             if edge_risk is not None:
                 debug_edge_risk.append(edge_risk.detach())
             debug_batch_index.append(batch_idx)
@@ -278,6 +296,7 @@ class RiskAwareGraphAttention(nn.Module):
             'risk_gate_delta': debug_risk_gate_delta,
             'risk_gate_features': debug_risk_gate_features,
             'total_added_bias': debug_total_added_bias,
+            'risk_factor': debug_risk_factor,
             'edge_risk': debug_edge_risk,
             'batch_index': debug_batch_index,
             'gamma': float(gamma.detach().cpu().item()),
@@ -288,5 +307,7 @@ class RiskAwareGraphAttention(nn.Module):
             'risk_gate_type': self.risk_gate_type,
             'risk_gate_feature_dim': gate_feature_dim,
             'risk_gate_feature_fallback_used': bool(gate_feature_fallback_used),
+            'risk_fusion_mode': self.risk_fusion_mode,
+            'risk_factor_max': self.risk_factor_max,
         }
         return combined

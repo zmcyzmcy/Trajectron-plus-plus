@@ -7,7 +7,7 @@ class RiskGate(nn.Module):
                  input_dim,
                  hidden_dim=16,
                  dropout=0.1,
-                 init_bias=3.0,
+                 init_bias=-2.0,
                  gate_type='sigmoid',
                  delta_scale=0.2,
                  zero_init=False):

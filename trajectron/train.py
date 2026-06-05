@@ -146,6 +146,10 @@ AQM_EXTRA_DEBUG_FIELDS = [
     'vehicle_off_lane_aux_ratio',
     'lane_aux_score_mean',
     'lane_aux_score_nonzero_ratio',
+    'semantic_weight_risk_lane_aux_weight',
+    'semantic_weight_ped_vehicle_area_weight',
+    'semantic_weight_ped_invalid_buffered_weight',
+    'semantic_weight_ped_unknown_weight',
     'calibrated_score_total_queries',
     'calibrated_score_hits',
     'calibrated_score_misses',
@@ -764,13 +768,16 @@ def export_attention_debug(trajectron, output_dir, epoch):
                 'risk_gate': [value.detach().cpu() for value in debug.get('risk_gate', [])],
                 'risk_gate_scale': [value.detach().cpu() for value in debug.get('risk_gate_scale', [])],
                 'risk_gate_delta': [value.detach().cpu() for value in debug.get('risk_gate_delta', [])],
-                'risk_gate_features': [value.detach().cpu() for value in debug.get('risk_gate_features', [])],
-                'total_added_bias': [value.detach().cpu() for value in debug.get('total_added_bias', [])],
-                'edge_risk': [value.detach().cpu() for value in debug.get('edge_risk', [])],
-                'batch_index': list(debug.get('batch_index', [])),
-                'gamma': debug.get('gamma', None),
-                'risk_attention_beta_eff': debug.get('risk_attention_beta_eff', None),
-                'use_risk_field': debug.get('use_risk_field', None),
+            'risk_gate_features': [value.detach().cpu() for value in debug.get('risk_gate_features', [])],
+            'total_added_bias': [value.detach().cpu() for value in debug.get('total_added_bias', [])],
+            'risk_factor': [value.detach().cpu() for value in debug.get('risk_factor', [])],
+            'edge_risk': [value.detach().cpu() for value in debug.get('edge_risk', [])],
+            'batch_index': list(debug.get('batch_index', [])),
+            'gamma': debug.get('gamma', None),
+            'risk_attention_beta_eff': debug.get('risk_attention_beta_eff', None),
+            'risk_fusion_mode': debug.get('risk_fusion_mode', None),
+            'risk_factor_max': debug.get('risk_factor_max', None),
+            'use_risk_field': debug.get('use_risk_field', None),
                 'legacy_bias_applied': debug.get('legacy_bias_applied', None),
                 'use_learnable_risk_gate': debug.get('use_learnable_risk_gate', None),
                 'risk_gate_type': debug.get('risk_gate_type', None),
@@ -1003,6 +1010,14 @@ def main():
     print('| edge_removal_filter: %s' % args.edge_removal_filter)
     print('| MHL: %s' % hyperparams['minimum_history_length'])
     print('| PH: %s' % hyperparams['prediction_horizon'])
+    if hyperparams.get('use_risk_module', False):
+        print('| semantic_rule_source: %s' % hyperparams.get('semantic_rule_source', None))
+        print('| semantic weights: risk_lane_aux_weight=%s, ped_vehicle_area_weight=%s, '
+              'ped_invalid_buffered_weight=%s, ped_unknown_weight=%s' % (
+                  hyperparams.get('risk_lane_aux_weight', 0.05),
+                  hyperparams.get('ped_vehicle_area_weight', 1.0),
+                  hyperparams.get('ped_invalid_buffered_weight', 0.7),
+                  hyperparams.get('ped_unknown_weight', 0.3)))
     print('-----------------------')
 
     log_writer = None
